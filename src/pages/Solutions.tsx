@@ -1,14 +1,16 @@
+import { RowBadge } from '../components/RowBadge';
 import { SubmissionForm } from '../components/SubmissionForm';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
 import { Building2, Globe, Landmark, ArrowRight, CheckCircle2, X, Users, ShieldCheck, BrainCircuit, Heart, Search, FileText, ClipboardCheck, Handshake } from 'lucide-react';
-import { services } from '../data/services';
-import { ServiceDrawer } from '../components/ServiceDrawer';
+import { solutions, solutionsOrder, lifecycle, colorClasses, SolutionId } from '../data/solutions';
+import { SolutionModal } from '../components/SolutionModal';
+import { LifecycleStrip } from '../components/LifecycleStrip';
 
 export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedService, setSelectedService] = useState<any>(null);
+  const [selectedSolution, setSelectedSolution] = useState<SolutionId | null>(null);
 
   return (
     <motion.div
@@ -20,195 +22,50 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
       {/* Hero */}
       <section className="pt-16 md:pt-20 pb-12 md:pb-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-              Services built for scale, compliance, and impact.
-            </h1>
-            <p className="text-xl text-slate-600 leading-relaxed mb-8">
-              Specialized HR, recruitment, and consulting frameworks for India's most demanding sectors.
-            </p>
-            <button
-              onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Hero', ctaName: 'Discuss your requirements' })}
-              className="px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
-            >
-              Discuss your requirements <ArrowRight className="w-4 h-4" />
-            </button>
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+                <RowBadge row="17" />Integrated Workforce &amp; Management Solutions
+              </h1>
+              <p className="text-xl text-slate-600 leading-relaxed mb-8">
+                From talent acquisition and workforce operations to institutional programme support, SPC helps organisations recruit, deploy and manage people, strengthen processes and deliver results.
+              </p>
+              <button
+                onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Hero', ctaName: 'Discuss your requirements' })}
+                className="px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+              >
+                Discuss your requirements <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+              <p className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6 text-center"><RowBadge row="17A" />The workforce lifecycle</p>
+              <LifecycleStrip steps={lifecycle.filter((step) => ['Recruit', 'Deploy', 'Manage', 'Payments', 'Comply', 'Report'].includes(step.label)).map((step) => step.label === 'Payments' ? { ...step, label: 'Pay' } : step)} />
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Primary Services (the big 3) */}
+      {/* Solutions */}
       <section className="py-16 md:py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Core services</h2>
-            <p className="text-lg text-slate-600 max-w-2xl">The three areas where SPC delivers the most value for clients across Government, Development Sector, and Corporate organizations.</p>
-          </div>
-
-          <div className="space-y-6">
-            {/* Recruitment & Staffing */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
-              <div className="p-8 md:p-10">
-                <div className="grid md:grid-cols-3 gap-8">
-                  <div className="md:col-span-2">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center shrink-0">
-                        <Users className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-slate-900">Recruitment & Staffing</h3>
-                    </div>
-                    <p className="text-slate-600 mb-6">
-                      Large-scale recruitment for government programs, public health missions, NGOs, and corporate organizations. We handle everything from sourcing to onboarding, with the capability to deploy hundreds of professionals across states within weeks.
-                    </p>
-                    <ul className="grid sm:grid-cols-2 gap-3 mb-6">
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Large-scale program recruitment</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Specialist talent sourcing</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Pan-India hiring capability</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Public recruitment management</li>
-                    </ul>
-                    <button
-                      onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Recruitment & Staffing', ctaName: 'Discuss recruitment needs' })}
-                      className="text-blue-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-                    >
-                      Discuss recruitment needs <ArrowRight className="w-4 h-4" />
-                    </button>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {solutionsOrder.map((id, index) => {
+              const s = solutions[id];
+              const Icon = s.icon;
+              const c = colorClasses[s.color];
+              return (
+                <div key={id} className="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow flex flex-col">
+                  <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-6`}>
+                    <Icon className="w-6 h-6" />
                   </div>
-                  <div className="bg-slate-50 rounded-xl p-5 border border-slate-100">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Best suited for</p>
-                    <ul className="space-y-3 text-sm text-slate-600">
-                      <li className="flex items-center gap-2"><Landmark className="w-4 h-4 text-emerald-500" /> Government health programs</li>
-                      <li className="flex items-center gap-2"><Globe className="w-4 h-4 text-blue-500" /> NGO and INGO programs</li>
-                      <li className="flex items-center gap-2"><Building2 className="w-4 h-4 text-purple-500" /> Corporate hiring at scale</li>
-                    </ul>
-                  </div>
+                  <h3 className="text-xl font-bold text-slate-900 mb-3"><RowBadge row={index < 4 ? '17B' : '17C'} />{index + 1}. {s.title}</h3>
+                  <p className="text-slate-600 mb-6 flex-1">{s.solutionsDesc}</p>
+                  <button onClick={() => setSelectedSolution(id)} className={`${c.text} font-medium flex items-center gap-1 hover:gap-2 transition-all self-start`}>
+                    {s.exploreLabel} <ArrowRight className="w-4 h-4" />
+                  </button>
                 </div>
-              </div>
-            </div>
-
-            {/* HR Outsourcing */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
-              <div className="p-8 md:p-10">
-                <div className="grid md:grid-cols-3 gap-8">
-                  <div className="md:col-span-2">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
-                        <ShieldCheck className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-slate-900">HR Outsourcing</h3>
-                    </div>
-                    <p className="text-slate-600 mb-6">
-                      End-to-end HR operations support including payroll management, statutory compliance, workforce administration, and contract staffing. We take on the operational complexity so your team can focus on core objectives.
-                    </p>
-                    <ul className="grid sm:grid-cols-2 gap-3 mb-6">
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Recruitment Process Outsourcing</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Payroll & compliance management</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Workforce administration</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Contract staffing</li>
-                    </ul>
-                    <button
-                      onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'HR Outsourcing', ctaName: 'Discuss HR outsourcing' })}
-                      className="text-emerald-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-                    >
-                      Discuss HR outsourcing <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <div className="bg-slate-50 rounded-xl p-5 border border-slate-100">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Best suited for</p>
-                    <ul className="space-y-3 text-sm text-slate-600">
-                      <li className="flex items-center gap-2"><Building2 className="w-4 h-4 text-purple-500" /> Mid-size and large enterprises</li>
-                      <li className="flex items-center gap-2"><Landmark className="w-4 h-4 text-emerald-500" /> Government contract staffing</li>
-                      <li className="flex items-center gap-2"><Globe className="w-4 h-4 text-blue-500" /> Multi-location organizations</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Technical Assistance */}
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
-              <div className="p-8 md:p-10">
-                <div className="grid md:grid-cols-3 gap-8">
-                  <div className="md:col-span-2">
-                    <div className="flex items-center gap-4 mb-4">
-                      <div className="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center shrink-0">
-                        <Globe className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-2xl font-bold text-slate-900">Technical Assistance</h3>
-                    </div>
-                    <p className="text-slate-600 mb-6">
-                      Management support for UN-supported, INGO-supported, and government programs. We provide experienced professionals in HR, finance, logistics, and program coordination to ensure smooth implementation.
-                    </p>
-                    <ul className="grid sm:grid-cols-2 gap-3 mb-6">
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> UN and INGO program support</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Finance and logistics management</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Program coordination</li>
-                      <li className="flex items-start gap-2 text-slate-700 text-sm"><CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0 mt-0.5" /> Capacity building</li>
-                    </ul>
-                    <button
-                      onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Technical Assistance', ctaName: 'Discuss program support' })}
-                      className="text-amber-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-                    >
-                      Discuss program support <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
-                  <div className="bg-slate-50 rounded-xl p-5 border border-slate-100">
-                    <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-4">Best suited for</p>
-                    <ul className="space-y-3 text-sm text-slate-600">
-                      <li className="flex items-center gap-2"><Globe className="w-4 h-4 text-blue-500" /> UN and INGO programs</li>
-                      <li className="flex items-center gap-2"><Landmark className="w-4 h-4 text-emerald-500" /> Government health missions</li>
-                      <li className="flex items-center gap-2"><Users className="w-4 h-4 text-slate-500" /> Development sector initiatives</li>
-                    </ul>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Supporting Services */}
-      <section className="py-16 md:py-20 bg-slate-50 border-y border-slate-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <h2 className="text-2xl font-bold text-slate-900 mb-2">Additional capabilities</h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-sm transition-shadow">
-              <BrainCircuit className="w-8 h-8 text-purple-500 mb-4" />
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Management Consulting</h3>
-              <p className="text-slate-600 text-sm mb-4">HR strategy, organizational restructuring, and operational planning for organizations going through change or scale.</p>
-              <button
-                onClick={() => setSelectedService(services.find(s => s.id === 'consulting'))}
-                className="text-purple-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Learn more <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-sm transition-shadow">
-              <Landmark className="w-8 h-8 text-slate-500 mb-4" />
-              <h3 className="text-lg font-bold text-slate-900 mb-2">Project Management Support</h3>
-              <p className="text-slate-600 text-sm mb-4">Implementation and management support for large-scale government and development sector projects, including monitoring and evaluation.</p>
-              <button
-                onClick={() => setSelectedService(services.find(s => s.id === 'project'))}
-                className="text-slate-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Learn more <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-
-            <div className="bg-white p-6 rounded-xl border border-slate-200 hover:shadow-sm transition-shadow">
-              <Heart className="w-8 h-8 text-rose-500 mb-4" />
-              <h3 className="text-lg font-bold text-slate-900 mb-2">CSR Advisory</h3>
-              <p className="text-slate-600 text-sm mb-4">Strategy development, compliance, reporting, and program design for corporate and PSU clients meeting their CSR obligations.</p>
-              <button
-                onClick={() => setSelectedService(services.find(s => s.id === 'csr'))}
-                className="text-rose-600 font-medium text-sm inline-flex items-center gap-1 hover:gap-2 transition-all"
-              >
-                Learn more <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -338,11 +195,11 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
         )}
       </AnimatePresence>
 
-      <ServiceDrawer 
-        selectedService={selectedService} 
-        onClose={() => setSelectedService(null)} 
-        navigateToContact={navigateToContact} 
-        sourcePage="solutions" 
+      <SolutionModal
+        solution={selectedSolution ? solutions[selectedSolution] : null}
+        onClose={() => setSelectedSolution(null)}
+        navigateToContact={navigateToContact}
+        sourcePage="solutions"
       />
     </motion.div>
   );

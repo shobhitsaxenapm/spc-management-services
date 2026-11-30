@@ -1,14 +1,25 @@
+import { RowBadge } from '../components/RowBadge';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { ArticleReader } from '../components/ArticleReader';
-import { ArrowRight, Building2, Globe, Users, ShieldCheck, BrainCircuit, Landmark, Award, Heart, MapPin, Calendar, X, CheckCircle2 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
-import { services } from '../data/services';
-import { ServiceDrawer } from '../components/ServiceDrawer';
+import { ArrowRight, Building2, Globe, Landmark, Award, MapPin, Calendar, ShieldCheck, Users, Briefcase } from 'lucide-react';
+import { motion } from 'motion/react';
+import { homeCards, solutions, lifecycle, colorClasses, SolutionId } from '../data/solutions';
+import { clientSectors, featuredClients } from '../data/clients';
+import { SolutionModal } from '../components/SolutionModal';
+import { LifecycleStrip } from '../components/LifecycleStrip';
 
 export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
-  const [selectedService, setSelectedService] = useState<any>(null);
+  const [selectedSolution, setSelectedSolution] = useState<SolutionId | null>(null);
   const [articleIndex, setArticleIndex] = useState<number | null>(null);
+  const [showAllClients, setShowAllClients] = useState(false);
+  const [clientTab, setClientTab] = useState(0);
+
+  const gateways = [
+    { who: 'Organisations', label: 'Explore Workforce Solutions', icon: Building2, page: 'solutions' as Page },
+    { who: 'Job Seekers', label: 'Explore Careers', icon: Users, page: 'talent' as Page },
+    { who: 'Partners', label: 'Explore our journey & capabilities', icon: Briefcase, page: 'company' as Page },
+  ];
 
   return (
     <motion.div
@@ -18,8 +29,9 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       className="flex flex-col"
     >
       {/* 1. Hero */}
-      <section className="relative pt-20 md:pt-24 pb-20 md:pb-32 overflow-hidden bg-slate-900">
-        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=2069&auto=format&fit=crop')] bg-cover bg-center opacity-20 mix-blend-luminosity" />
+      <section className="relative pt-20 md:pt-24 pb-16 md:pb-24 overflow-hidden bg-slate-900">
+        <RowBadge row="5" floating />
+        <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-30 mix-blend-luminosity" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/80 to-transparent" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -28,27 +40,34 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               <span className="w-2 h-2 rounded-full bg-[#00b1d9] animate-pulse" />
               Established 2004 &middot; ISO 9001:2015 Certified
             </div>
-            <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-[1.1] mb-8">
-              Execution demands the right people. <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">We deliver them.</span>
+            <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.1] mb-8">
+              <RowBadge row="1" />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">People. Processes. Performance.</span>
             </h1>
             <p className="text-xl text-slate-100 leading-relaxed mb-10 max-w-2xl font-medium">
-              Recruitment, HR outsourcing, and management consulting for Government programs, Development Sector organizations, Public Health initiatives, and Corporate enterprises across India.
+              Integrated workforce solutions covering Recruitment, Staffing, Payroll, and HR outsourcing for Corporate organisations, Social Sector and Government.
             </p>
+          </div>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={() => navigateToContact({ sourcePage: 'home', sourceSection: 'Hero', ctaName: 'Get in Touch' })}
-                className="px-8 py-4 bg-[#006b83] hover:bg-[#00849f] text-white rounded-lg font-medium flex items-center justify-center gap-2 transition-all shadow-lg shadow-[#006b83]/20"
-              >
-                Get in Touch <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setPage('talent')}
-                className="px-8 py-4 bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/20 rounded-lg font-medium flex items-center justify-center gap-2 transition-all"
-              >
-                Explore Careers
-              </button>
-            </div>
+          <div className="mb-2"><RowBadge row="3" /></div>
+          <div className="grid md:grid-cols-3 gap-4 max-w-5xl">
+            {gateways.map((g) => {
+              const Icon = g.icon;
+              return (
+                <button
+                  key={g.who}
+                  onClick={() => setPage(g.page)}
+                  className="group text-left p-5 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/20 rounded-xl transition-all"
+                >
+                  <div className="flex items-center gap-2 text-[#00b1d9] text-sm font-semibold uppercase tracking-wider mb-2">
+                    <Icon className="w-4 h-4" /> {g.who}
+                  </div>
+                  <div className="text-white font-medium flex items-center gap-2">
+                    {g.label} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform shrink-0" />
+                  </div>
+                </button>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -56,7 +75,8 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       {/* 2. Credibility Bar */}
       <section className="py-6 md:py-8 border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-wrap items-center justify-center gap-8 md:gap-12">
+          <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-4 md:gap-x-12">
+            <RowBadge row="6" />
             <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
               <Calendar className="w-5 h-5 text-emerald-600" /> 20+ Years
             </div>
@@ -67,213 +87,177 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               <MapPin className="w-5 h-5 text-emerald-600" /> Pan-India Presence
             </div>
             <div className="flex items-center gap-2 text-sm font-medium text-slate-600">
-              <Award className="w-5 h-5 text-emerald-600" /> Govt Empaneled
+              <Award className="w-5 h-5 text-emerald-600" /> Corporate, Government, International Organisations, Development Partners
             </div>
           </div>
         </div>
       </section>
 
-      {/* 3. Trusted By - Client Strip */}
-      <section className="py-10 md:py-12 bg-white border-b border-slate-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <p className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-8 text-center">Trusted by organizations across sectors</p>
-
-          <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-6">
-            {[
-              { name: 'UNICEF', initials: 'U', bg: 'bg-sky-500' },
-              { name: 'ArcelorMittal', initials: 'AM', bg: 'bg-slate-700' },
-              { name: 'DFID', initials: 'D', bg: 'bg-blue-600' },
-              { name: 'Welspun', initials: 'W', bg: 'bg-slate-700' },
-              { name: 'UNFPA', initials: 'UN', bg: 'bg-blue-500' },
-              { name: 'Kawasaki', initials: 'K', bg: 'bg-slate-700' },
-              { name: 'Save the Children', initials: 'SC', bg: 'bg-red-500' },
-              { name: 'SIDBI', initials: 'S', bg: 'bg-emerald-600' },
-              { name: 'Voltas', initials: 'V', bg: 'bg-slate-700' },
-              { name: 'World Vision', initials: 'WV', bg: 'bg-amber-500' },
-            ].map((client) => (
-              <div key={client.name} className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-lg px-3 py-2 hover:border-slate-300 transition-colors">
-                <div className={`w-6 h-6 ${client.bg} text-white rounded flex items-center justify-center font-bold text-[10px] shrink-0`}>
-                  {client.initials}
-                </div>
-                <span className="text-slate-600 font-medium text-xs whitespace-nowrap">{client.name}</span>
-              </div>
-            ))}
-          </div>
-
-          <p className="text-center">
-            <button onClick={() => setPage('company')} className="text-xs text-slate-400 hover:text-emerald-600 transition-colors font-medium">
-              View all 20+ clients &rarr;
-            </button>
-          </p>
-        </div>
-      </section>
-
-      {/* 4. Services Overview */}
+      {/* 3. Workforce solutions */}
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">End-to-end workforce solutions</h2>
-            <p className="text-lg text-slate-600">From recruitment to consulting, we handle the operational complexity so you can focus on outcomes.</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4"><RowBadge row="8" />Workforce solutions that deliver results</h2>
+            <p className="text-lg text-slate-600">From finding the right talent to managing people, processes and programmes, SPC helps organisations operate with confidence.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
-            {services.map((service) => {
-              const Icon = service.icon;
-              const colorMap: Record<string, { bg: string; text: string; link: string }> = {
-                blue: { bg: 'bg-blue-50', text: 'text-blue-600', link: 'text-blue-600' },
-                emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', link: 'text-emerald-600' },
-                purple: { bg: 'bg-purple-50', text: 'text-purple-600', link: 'text-purple-600' },
-                amber: { bg: 'bg-amber-50', text: 'text-amber-600', link: 'text-amber-600' },
-                slate: { bg: 'bg-slate-100', text: 'text-slate-700', link: 'text-slate-700' },
-                rose: { bg: 'bg-rose-50', text: 'text-rose-600', link: 'text-rose-600' },
-              };
-              const c = colorMap[service.color];
+            {homeCards.map((card) => {
+              const s = solutions[card.id];
+              const Icon = s.icon;
+              const c = colorClasses[s.color];
               return (
-                <div key={service.title} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group">
+                <div key={card.id} className="bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow group flex flex-col">
                   <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3">{service.title}</h3>
-                  <p className="text-slate-600 mb-6">{service.desc}</p>
-                  <button onClick={() => setSelectedService(service)} className={`${c.link} font-medium flex items-center gap-1 hover:gap-2 transition-all`}>
-                    Learn More <ArrowRight className="w-4 h-4" />
+                  <h3 className="text-xl font-bold text-slate-900 mb-3"><RowBadge row={"8"+"ABCDEF"[homeCards.indexOf(card)]} />{card.title}</h3>
+                  <p className="text-slate-600 mb-6 flex-1">{card.desc}</p>
+                  <button onClick={() => setSelectedSolution(card.id)} className={`${c.text} font-medium flex items-center gap-1 hover:gap-2 transition-all self-start`}>
+                    Explore solution <ArrowRight className="w-4 h-4" />
                   </button>
                 </div>
               );
             })}
           </div>
+
+          <div className="mt-16 pt-12 border-t border-slate-100">
+            <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-8"><RowBadge row="8G" />One partner across the workforce lifecycle</p>
+            <LifecycleStrip steps={lifecycle} />
+            <p className="text-center text-slate-600 mt-8"><RowBadge row="8H" />A Customised and Connected Service model adapted to each client's requirements.</p>
+          </div>
         </div>
       </section>
 
-      {/* 5. Sectors We Serve */}
+      {/* 4. Sector Expertise */}
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Deep expertise across India's key sectors</h2>
-            <p className="text-lg text-slate-600">We understand the regulatory, operational, and cultural demands of each sector we serve.</p>
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4"><RowBadge row="9" />Our Sector Expertise Built on Real World Experience</h2>
+            <p className="text-lg text-slate-600">We understand the talent, workforce, operational and compliance requirements of different sectors and tailor our solutions to the needs of each organisation.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer" onClick={() => setPage('solutions')}>
-              <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=2070&auto=format&fit=crop" alt="Corporate" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8">
-                <Building2 className="w-8 h-8 text-emerald-400 mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-2">Corporate Enterprise</h3>
-                <p className="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Talent acquisition, HR outsourcing, and consulting for scaling enterprises across India.</p>
-              </div>
-            </div>
-
-            <div className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer" onClick={() => setPage('solutions')}>
-              <img src="/government-programs.svg" alt="Illustration of an Indian government building" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8">
-                <Landmark className="w-8 h-8 text-emerald-400 mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-2">Government Programs</h3>
-                <p className="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Compliant, large-scale workforce deployment for state and central government initiatives.</p>
-              </div>
-            </div>
-
-            <div className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer" onClick={() => setPage('solutions')}>
-              <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop" alt="Development Sector" className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/60 to-transparent" />
-              <div className="absolute bottom-0 left-0 p-8">
-                <Globe className="w-8 h-8 text-emerald-400 mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-2">Development Sector</h3>
-                <p className="text-slate-300 text-sm opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform translate-y-4 group-hover:translate-y-0">Recruitment and capacity building for NGOs, UN agencies, and public health programs.</p>
-              </div>
-            </div>
+            {[
+              { row: '9A', title: 'Corporate & Industrial', icon: Building2, img: 'https://images.unsplash.com/photo-1565793298595-6a879b1d9492?q=80&w=2070&auto=format&fit=crop', alt: 'Manufacturing floor with people at work', desc: 'Recruitment, staffing and HR outsourcing for businesses seeking skilled talent, dependable workforce operations and scalable people solutions.' },
+              { row: '9B', title: 'Government & Public Sector', icon: Landmark, img: '/government-programs.svg', alt: 'Government building', desc: 'Recruitment and workforce support for public programmes, institutions and government led initiatives, with structured processes and compliance focused delivery.' },
+              { row: '9C', title: 'Social Impact', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international NGOs and development programmes working across India.' },
+            ].map((card) => {
+              const Icon = card.icon;
+              return (
+                <div key={card.title} className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer" onClick={() => setPage('company')}>
+                  <RowBadge floating row={card.row} />
+                  <img src={card.img} alt={card.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/70 to-transparent" />
+                  <div className="absolute bottom-0 left-0 p-8">
+                    <Icon className="w-8 h-8 text-emerald-400 mb-4" />
+                    <h3 className="text-2xl font-bold text-white mb-2">{card.title}</h3>
+                    <p className="text-slate-200 text-sm leading-relaxed">{card.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
+
+          <p className="text-center mt-10">
+            <button onClick={() => setPage('company')} className="text-[#006b83] hover:text-[#00849f] font-medium inline-flex items-center gap-2">
+              Explore our Sector Expertise <ArrowRight className="w-4 h-4" />
+            </button>
+          </p>
         </div>
       </section>
 
-      {/* 6. Why SPC Stats */}
+      {/* 5. Credentials */}
       <section className="py-16 md:py-20 bg-[#073f51] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-bold mb-6">Why institutions trust SPC for mission-critical hiring.</h2>
-              <p className="text-[#d9f5fc] text-lg mb-8">Two decades of execution across India's most complex sectors.</p>
-              <button onClick={() => navigateToContact({ sourcePage: 'home', sourceSection: 'Why SPC', ctaName: 'Learn About Our Approach' })} className="px-6 py-3 bg-[#006b83] text-white hover:bg-[#00849f] rounded-lg font-medium transition-colors">
+              <h2 className="text-3xl md:text-4xl font-bold mb-6"><RowBadge row="10" />Experience that delivers. Solutions that scale.</h2>
+              <p className="text-[#d9f5fc] text-lg mb-8">For over two decades, SPC has helped organisations recruit, deploy and manage people through dependable workforce solutions and programme support.</p>
+              <button onClick={() => navigateToContact({ sourcePage: 'home', sourceSection: 'Credentials', ctaName: 'Discuss Your Requirements' })} className="px-6 py-3 bg-[#006b83] text-white hover:bg-[#00849f] rounded-lg font-medium transition-colors">
                 Discuss Your Requirements
               </button>
             </div>
             <div className="grid grid-cols-2 gap-6">
               <div className="bg-[#0b5268]/60 p-6 rounded-xl border border-[#00b1d9]/20">
-                <div className="text-4xl font-bold text-[#00b1d9] mb-2">20<span className="text-2xl">+</span></div>
-                <div className="text-sm text-[#d9f5fc]">Years of sector expertise</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#00b1d9] mb-2">Since 2004</div>
+                <div className="text-sm text-[#d9f5fc]">Two decades of workforce experience</div>
               </div>
               <div className="bg-[#0b5268]/60 p-6 rounded-xl border border-[#00b1d9]/20">
-                <div className="text-4xl font-bold text-[#00b1d9] mb-2">10k<span className="text-2xl">+</span></div>
-                <div className="text-sm text-[#d9f5fc]">Professionals deployed across India</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#00b1d9] mb-2">25,000<span className="text-2xl">+</span></div>
+                <div className="text-sm text-[#d9f5fc]">Hirings</div>
               </div>
               <div className="bg-[#0b5268]/60 p-6 rounded-xl border border-[#00b1d9]/20">
-                <div className="text-4xl font-bold text-[#00b1d9] mb-2">50<span className="text-2xl">+</span></div>
-                <div className="text-sm text-[#d9f5fc]">Government & development programs supported</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#00b1d9] mb-2">10,000<span className="text-2xl">+</span></div>
+                <div className="text-sm text-[#d9f5fc]">Deployments</div>
               </div>
               <div className="bg-[#0b5268]/60 p-6 rounded-xl border border-[#00b1d9]/20">
-                <div className="text-4xl font-bold text-[#00b1d9] mb-2">Pan-India</div>
-                <div className="text-sm text-[#d9f5fc]">Recruitment reach across all states</div>
+                <div className="text-3xl md:text-4xl font-bold text-[#00b1d9] mb-2">50<span className="text-2xl">+</span></div>
+                <div className="text-sm text-[#d9f5fc]">Major programmes supported</div>
+              </div>
+              <div className="col-span-2 bg-[#0b5268]/60 p-6 rounded-xl border border-[#00b1d9]/20">
+                <div className="text-2xl font-bold text-[#00b1d9] mb-2">Pan-India reach</div>
+                <div className="text-sm text-[#d9f5fc]">In programme support and talent management</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 7. Case Studies */}
-      <section className="py-16 md:py-24 bg-white">
+      {/* 6. Clients */}
+      <section className="py-10 md:py-14 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Execution in action.</h2>
-            <p className="text-lg text-slate-600">Selected project highlights from our work across sectors.</p>
-          </div>
+          <p className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-8 text-center"><RowBadge row="7" />Trusted by organisations across sectors</p>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-1.5 bg-emerald-500" />
-              <div className="p-8">
-                <span className="px-3 py-1 bg-emerald-50 text-emerald-600 text-xs font-bold rounded">GOVERNMENT</span>
-                <h3 className="text-xl font-bold text-slate-900 mt-4 mb-3">Deployed 500+ field staff across 12 states in 30 days</h3>
-                <p className="text-slate-600 text-sm mb-6">End-to-end recruitment and onboarding for a national public health surveillance program under tight government timelines.</p>
-                <div className="flex items-center gap-2 text-emerald-600 font-bold text-2xl">
-                  500+ <span className="text-sm font-normal text-slate-500">staff deployed</span>
+          {!showAllClients ? (
+            <div className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-6">
+              {featuredClients.map((name) => (
+                <div key={name} className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-lg px-3 py-2">
+                  <div className="w-6 h-6 bg-slate-700 text-white rounded flex items-center justify-center font-bold text-[10px] shrink-0">{name.charAt(0)}</div>
+                  <span className="text-slate-600 font-medium text-xs whitespace-nowrap">{name}</span>
                 </div>
+              ))}
+            </div>
+          ) : (
+            <div className="mb-6">
+              <div role="tablist" className="flex flex-wrap justify-center gap-2 mb-6">
+                {clientSectors.map((sector, i) => (
+                  <button
+                    key={sector.name}
+                    role="tab"
+                    aria-selected={clientTab === i}
+                    onClick={() => setClientTab(i)}
+                    className={`px-4 py-2 rounded-full text-sm font-medium border transition-colors ${clientTab === i ? 'bg-[#006b83] border-[#006b83] text-white' : 'bg-white border-slate-200 text-slate-600 hover:border-slate-400'}`}
+                  >
+                    {sector.name}
+                  </button>
+                ))}
+              </div>
+              <div role="tabpanel" className="flex flex-wrap items-center justify-center gap-3 md:gap-4">
+                {clientSectors[clientTab].clients.map((name) => (
+                  <div key={name} className="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-lg px-3 py-2">
+                    <div className="w-6 h-6 bg-slate-700 text-white rounded flex items-center justify-center font-bold text-[10px] shrink-0">{name.charAt(0)}</div>
+                    <span className="text-slate-600 font-medium text-xs whitespace-nowrap">{name}</span>
+                  </div>
+                ))}
               </div>
             </div>
+          )}
 
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-1.5 bg-blue-500" />
-              <div className="p-8">
-                <span className="px-3 py-1 bg-blue-50 text-blue-600 text-xs font-bold rounded">PUBLIC HEALTH</span>
-                <h3 className="text-xl font-bold text-slate-900 mt-4 mb-3">Staffed district health teams across 24 states for NHM</h3>
-                <p className="text-slate-600 text-sm mb-6">Recruited and placed program managers, data analysts, and field coordinators for National Health Mission operations.</p>
-                <div className="flex items-center gap-2 text-blue-600 font-bold text-2xl">
-                  98% <span className="text-sm font-normal text-slate-500">positions filled</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-1.5 bg-purple-500" />
-              <div className="p-8">
-                <span className="px-3 py-1 bg-purple-50 text-purple-600 text-xs font-bold rounded">DEVELOPMENT SECTOR</span>
-                <h3 className="text-xl font-bold text-slate-900 mt-4 mb-3">Technical assistance for UN-supported maternal health program</h3>
-                <p className="text-slate-600 text-sm mb-6">Provided HR, finance, and logistics management support across multiple states for a multi-year development program.</p>
-                <div className="flex items-center gap-2 text-purple-600 font-bold text-2xl">
-                  24 <span className="text-sm font-normal text-slate-500">states covered</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          <p className="text-center">
+            <button onClick={() => setShowAllClients(!showAllClients)} className="text-xs text-slate-500 hover:text-emerald-600 transition-colors font-medium">
+              {showAllClients ? 'Show fewer clients' : 'See more clients'} &rarr;
+            </button>
+          </p>
         </div>
       </section>
 
-      {/* 8. Insights Preview */}
+      {/* 7. Insights Preview */}
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
             <div className="max-w-2xl">
-              <h2 className="text-3xl font-bold text-slate-900 mb-4">Insights from the field.</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-4"><RowBadge row="12" />Insights from the field.</h2>
               <p className="text-lg text-slate-600">Research and analysis drawn from our work across Government, Development Sector, and Corporate organizations in India.</p>
             </div>
             <button onClick={() => setPage('insights')} className="px-6 py-3 bg-slate-900 text-white hover:bg-slate-800 rounded-lg font-medium transition-colors whitespace-nowrap">
@@ -309,7 +293,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
         </div>
       </section>
 
-      {/* 9. Final CTA */}
+      {/* 8. Final CTA */}
       <section className="py-16 md:py-20 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to discuss your workforce needs?</h2>
@@ -323,11 +307,11 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
         </div>
       </section>
 
-      <ServiceDrawer 
-        selectedService={selectedService} 
-        onClose={() => setSelectedService(null)} 
-        navigateToContact={navigateToContact} 
-        sourcePage="home" 
+      <SolutionModal
+        solution={selectedSolution ? solutions[selectedSolution] : null}
+        onClose={() => setSelectedSolution(null)}
+        navigateToContact={navigateToContact}
+        sourcePage="home"
       />
       {articleIndex !== null && <ArticleReader index={articleIndex} onClose={() => setArticleIndex(null)} onArticle={setArticleIndex} />}
     </motion.div>

@@ -1,3 +1,4 @@
+import { RowBadge } from '../components/RowBadge';
 import { SubmissionForm } from '../components/SubmissionForm';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
@@ -17,7 +18,7 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-              Two decades of trust, execution, and impact.
+              <RowBadge row="16" />Two decades of trust, execution, and impact.
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
               SPC Management Services was founded in 2004 on the belief that great strategy fails without the right people to execute it. We bridge that gap across Government, Development Sector, Public Health, and Corporate organizations.
@@ -31,16 +32,19 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
             <div className="md:col-span-2">
-              <h2 className="text-3xl font-bold text-slate-900 mb-8">Our Story</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-8"><RowBadge row="16A" />Our Story</h2>
               <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                 <p>
-                  Established in 2004, SPC Management Services is an ISO 9001:2015 certified management consulting company registered under the Companies Act, 1956. Over two decades, we have grown from a specialist recruitment firm into a comprehensive workforce solutions partner serving India's most demanding sectors.
+                  We started our journey in 2004 with a modest beginning. Today, after two decades, we have grown from a specialist recruitment firm into a comprehensive workforce solutions partner serving India's most demanding sectors.
                 </p>
                 <p>
-                  Today, SPC operates as a recruitment partner, HR outsourcing provider, management consultant, and project implementation support organization. We serve Government ministries, UN-supported programs, international NGOs, public health initiatives, and corporate enterprises across India.
+                  Over the years, we have worked with corporate organisations, government institutions, UN agencies and international development organisations across India. SPC operates as a Recruitment partner, HR outsourcing provider, Staffing and Workforce management, Management consultant, and Project implementation support organisation supporting large scale programmes.
                 </p>
                 <p>
-                  Our approach is rooted in deep domain expertise, operational discipline, and an unwavering commitment to compliance and ethical practice. We go beyond filling positions. We ensure that the right people are in the right roles, enabling our clients to execute their most critical programs.
+                  We believe that successful organisations need more than the right people. We go beyond hiring to offer reliable processes, responsive support and be a partner who understands their business and operational challenges. With our pan-India reach, experienced team and technology enabled approach, we work towards our client’s success and growth.
+                </p>
+                <p>
+                  At SPC, we are guided by a simple commitment: to work with integrity, take ownership of our responsibilities and deliver results that our clients can rely on.
                 </p>
               </div>
             </div>
@@ -48,7 +52,7 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
             {/* Key Facts */}
             <div>
               <div className="bg-slate-50 rounded-2xl border border-slate-200 p-8 sticky top-28">
-                <h3 className="text-lg font-bold text-slate-900 mb-6">Key Facts</h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-6"><RowBadge row="16B" />Key Facts</h3>
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 pb-6 border-b border-slate-200">
                     <Calendar className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -74,8 +78,8 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
                   <div className="flex items-center gap-4">
                     <Award className="w-5 h-5 text-emerald-600 shrink-0" />
                     <div>
-                      <div className="font-bold text-slate-900">Govt Empaneled</div>
-                      <div className="text-sm text-slate-500">Recognized Partner</div>
+                      <div className="font-bold text-slate-900">Government &amp; Social Sector, Technology, Manufacturing, and Services</div>
+                      <div className="text-sm text-slate-500">Key Sectors</div>
                     </div>
                   </div>
                 </div>
@@ -88,9 +92,9 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       {/* Vision */}
       <section className="py-16 bg-[#073f51] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-medium text-[#00b1d9] uppercase tracking-wider mb-6">Our Vision</p>
+          <p className="text-sm font-medium text-[#00b1d9] uppercase tracking-wider mb-6"><RowBadge row="16C" />Our Vision</p>
           <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed text-[#effbff]">
-            "To be a socially sensitive, ethical consulting company trusted for its integrity, capability, and execution."
+            "To be a trusted partner to organisations, known for our integrity, expertise and commitment to delivering results with a strong sense of social responsibility."
           </blockquote>
         </div>
       </section>
@@ -98,15 +102,18 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       {/* What We Do */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-12">What we do</h2>
+          <h2 className="text-3xl font-bold text-slate-900 mb-6"><RowBadge row="16D" />What We Do</h2>
+          <p className="text-lg text-slate-600 max-w-3xl mb-12">
+            We help organisations recruit, deploy and manage people, strengthen HR processes and deliver programmes effectively. Our services combine recruitment expertise, workforce management, HR outsourcing and management consulting.
+          </p>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Users, color: 'blue', title: 'Recruitment & Staffing', desc: 'Large-scale recruitment for government, public health, NGO, and corporate sectors.' },
-              { icon: ShieldCheck, color: 'emerald', title: 'HR Outsourcing', desc: 'Payroll, compliance, workforce management, and end-to-end HR operations.' },
-              { icon: BrainCircuit, color: 'purple', title: 'Management Consulting', desc: 'HR strategy, organizational development, and operational planning.' },
-              { icon: Globe, color: 'amber', title: 'Technical Assistance', desc: 'Management support for UN, INGO, and government programs.' },
-              { icon: Landmark, color: 'slate', title: 'Project Management Support', desc: 'Implementation support for government and development sector projects.' },
-              { icon: Heart, color: 'rose', title: 'CSR Advisory', desc: 'CSR strategy, compliance, reporting, and program design.' },
+              { icon: Users, color: 'blue', title: 'Recruitment & Talent Acquisition', desc: 'Executive search, leadership hiring, specialist recruitment and large-scale recruitment across sectors and locations.' },
+              { icon: ShieldCheck, color: 'emerald', title: 'Staffing & Workforce Management', desc: 'Project-based and contract staffing, workforce deployment, onboarding and employee lifecycle management across India.' },
+              { icon: Heart, color: 'purple', title: 'Payroll, Compliance & HR Outsourcing', desc: 'Technology-enabled payroll processing, statutory compliance and outsourced HR operations for organisations of different sizes.' },
+              { icon: Globe, color: 'amber', title: 'Technical Assistance & Programme Support', desc: 'Recruitment, personnel management, finance and logistics support for government, UN and international development programmes.' },
+              { icon: BrainCircuit, color: 'slate', title: 'HR & Management Consulting', desc: 'Performance management, compensation benchmarking, competency mapping, organisational restructuring and technology-enabled HR solutions.' },
+              { icon: Landmark, color: 'rose', title: 'Project Management & CSR Advisory', desc: 'Project planning and management support, CSR policy development and advisory services for corporate and public sector organisations.' },
             ].map((service) => {
               const Icon = service.icon;
               const colors: Record<string, { bg: string; text: string }> = {
@@ -128,6 +135,27 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* Why SPC */}
+      <section className="py-16 bg-slate-50 border-y border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <h2 className="text-3xl font-bold text-slate-900 mb-12"><RowBadge row="16E" />Why SPC</h2>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              { title: '22 Years of Experience', desc: 'More than two decades of experience across recruitment, staffing, HR and programme support.' },
+              { title: 'Pan-India Reach', desc: 'Experience of managing recruitment and workforce assignments across multiple states and remote locations.' },
+              { title: 'Technology Enabled Delivery', desc: 'Using recruitment systems, payroll technology, HRMS and digital solutions to improve operational efficiency.' },
+              { title: 'Client Focused Approach', desc: 'Working closely with clients to understand their requirements and deliver practical, need based solutions.' },
+            ].map((item) => (
+              <div key={item.title} className="bg-white p-6 rounded-xl border border-slate-200">
+                <CheckCircle2 className="w-7 h-7 text-emerald-600 mb-4" />
+                <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
+                <p className="text-slate-600 text-sm">{item.desc}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -228,9 +256,9 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
           )}
           <div className="grid md:grid-cols-2 gap-16">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">Get in Touch</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6"><RowBadge row="16F" />Let's Discuss Your Requirements</h2>
               <p className="text-slate-600 mb-10">
-                Whether you need to scale a public health initiative, build a corporate leadership team, or outsource your HR operations, our experts are ready to help.
+                Whether you are looking for recruitment support, workforce management, payroll and compliance services or programme support, we would be happy to understand your needs and explore how SPC can help.
               </p>
 
               <div className="space-y-8">
@@ -245,26 +273,13 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
                   </div>
                 </div>
 
-                {/* Mumbai Office */}
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center shrink-0">
-                    <MapPin className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold text-slate-900 mb-1">Mumbai Office</h4>
-                    <p className="text-slate-600">220, 2nd Floor, Dimple Arcade,<br />Behind Saidham Temple, Kandivali (East),<br />Mumbai-400101</p>
-                  </div>
-                </div>
-
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center shrink-0">
                     <Phone className="w-6 h-6" />
                   </div>
                   <div>
                     <h4 className="font-bold text-slate-900 mb-1">Call Us</h4>
-                    <p className="text-slate-600">+91-11-26397200 (Delhi)</p>
-                    <p className="text-slate-600">+91 (22) 65084810 (Mumbai)</p>
-                    <p className="text-slate-600">+91 (22) 40024800 (Mumbai)</p>
+                    <p className="text-slate-600">011-42878175</p>
                   </div>
                 </div>
 

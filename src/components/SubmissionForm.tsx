@@ -32,6 +32,7 @@ export function SubmissionForm({ kind, source, dark=false }: {kind:Kind;source?:
   const [error,setError]=useState('');
   const [result,setResult]=useState<{submissionId:string}|null>(null);
   const [available,setAvailable]=useState<boolean|null>(null);
+  const [ack,setAck]=useState(false);
   const sending=useRef(false);
   const retry=useRef<{fingerprint:string;key:string}|null>(null);
   const formId=`spc-${kind}`;
@@ -42,6 +43,7 @@ export function SubmissionForm({ kind, source, dark=false }: {kind:Kind;source?:
   const inputStyle=`w-full px-4 py-2.5 rounded-lg border outline-none focus:ring-2 focus:ring-[#00b1d9] ${dark?'bg-slate-800 border-slate-600 text-white':'bg-white border-slate-300 text-slate-900'}`;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); if(sending.current)return;
+    const formEl=e.currentTarget;
     const data=new FormData(e.currentTarget);
     const metadata:Record<string,string>={};
     fields[kind].forEach(field=>{metadata[field.name]=String(data.get(field.name)||'').trim();});
@@ -63,18 +65,27 @@ export function SubmissionForm({ kind, source, dark=false }: {kind:Kind;source?:
       // Mock network delay
       await new Promise(resolve => setTimeout(resolve, 1500));
       const fakeId = 'SPC-' + Math.random().toString(36).substring(2, 8).toUpperCase();
-      setResult({ submissionId: fakeId });
+      if(kind==='inquiries'){ formEl.reset(); setAck(true); } else setResult({ submissionId: fakeId });
       retry.current=null;
     } catch(err) {setError(err instanceof Error && err.name!=='AbortError'?err.message:'We could not confirm receipt. Please retry; your details are still here.');}
     finally {window.clearTimeout(timeout);sending.current=false;setBusy(false);}
   }
+  const ackPopup = ack && (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4" onClick={()=>setAck(false)}>
+      <div role="alertdialog" aria-modal="true" aria-labelledby="ack-msg" onClick={e=>e.stopPropagation()} className="bg-white text-slate-900 rounded-2xl shadow-2xl max-w-md w-full p-8 text-center">
+        <CheckCircle2 className="w-12 h-12 text-[#00b1d9] mx-auto mb-4"/>
+        <p id="ack-msg" className="text-lg font-medium mb-6">Thanks for reaching out to us. We shall contact you soon.</p>
+        <button autoFocus onClick={()=>setAck(false)} className="px-6 py-2.5 rounded-lg bg-[#006b83] hover:bg-[#00849f] text-white font-medium">Close</button>
+      </div>
+    </div>
+  );
   if(result) return <div role="status" className={`p-6 rounded-xl border ${dark?'bg-slate-800 border-slate-600':'bg-cyan-50 border-cyan-100'}`}>
     <CheckCircle2 className="w-9 h-9 text-[#00b1d9] mb-4"/>
     <h3 className="text-xl font-semibold mb-2">{kind==='subscriptions'?'Subscription request received':'Thank you. Your submission is received.'}</h3>
     <p className="text-sm leading-relaxed">{kind==='subscriptions'?'Your signup request has been saved for the team.':'Your details have been saved and the team’s email notification has been queued.'}</p>
     <p className="text-xs mt-4 break-all">Reference: {result.submissionId}</p>
   </div>;
-  return <form onSubmit={submit} className="space-y-4">
+  return <><form onSubmit={submit} className="space-y-4">
     <div className="hidden" aria-hidden="true"><label>Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label></div>
     {fields[kind].map(field=><div key={field.name}>
       <label htmlFor={`${formId}-${field.name}`} className="block text-sm font-medium mb-1">{field.label}{field.optional?' (optional)':''}</label>
@@ -84,5 +95,5 @@ export function SubmissionForm({ kind, source, dark=false }: {kind:Kind;source?:
     {(kind==='candidate-enquiries'||kind==='subscriptions')&&<label className="flex gap-3 items-start text-sm leading-relaxed"><input type="checkbox" name="consent" required className="mt-1"/>{kind==='candidate-enquiries'?'I agree to share my details and CV with the recruitment team for future opportunities.':'I would like to receive SPC’s quarterly updates.'}</label>}
     {error&&<p role="alert" className="text-sm text-red-700 bg-red-50 rounded-lg p-3">{error}</p>}
     <button type="submit" disabled={busy} className="w-full px-5 py-3 rounded-lg bg-[#006b83] hover:bg-[#00849f] text-white font-medium flex justify-center items-center gap-2 disabled:opacity-60 disabled:cursor-wait">{busy?<Loader2 className="w-4 h-4 animate-spin"/>:<Send className="w-4 h-4"/>}{busy?'Submitting…':labels[kind]}</button>
-  </form>;
+  </form>{ackPopup}</>;
 }

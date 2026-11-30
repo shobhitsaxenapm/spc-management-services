@@ -1,3 +1,4 @@
+import { RowBadge } from './RowBadge';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { Building2, ChevronRight, Globe, Users, ArrowRight, FileText, BarChart3, Briefcase, Mail, MapPin, Phone, Linkedin, Twitter, Menu, X } from 'lucide-react';
@@ -30,7 +31,7 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
               <div className="cursor-pointer" onClick={() => setPage('home')}>
                 <SPCLogo size="md" />
               </div>
-              <img src="/dun-bradstreet.png" alt="Dun & Bradstreet D-U-N-S Registered" className="h-12 w-auto object-contain" width={236} height={150} />
+              <RowBadge row="2" className="!mr-0" />
             </div>
 
             {/* Desktop Menu */}
@@ -136,7 +137,7 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
             </div>
 
             {/* Column 3: Corporate Office */}
-            <div className="col-span-1 md:col-span-3">
+            <div className="col-span-1 md:col-span-6">
               <h4 className="text-white font-semibold mb-6">Corporate Office</h4>
               <div className="space-y-5 text-sm text-slate-400">
                 <div className="flex items-start gap-3">
@@ -150,35 +151,12 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
                   <div>
-                    <p>+91-11-26397200</p>
+                    <p>011-42878175</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
                   <p>contact@spc.co.in</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Column 4: Mumbai Office */}
-            <div className="col-span-1 md:col-span-3">
-              <h4 className="text-white font-semibold mb-6">Mumbai Office</h4>
-              <div className="space-y-5 text-sm text-slate-400">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <p className="leading-relaxed">
-                    220, 2nd Floor, Dimple Arcade<br />
-                    Behind Saidham<br />
-                    Temple, Kandivali (East),<br />
-                    Mumbai-400101
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <div>
-                    <p>+91 (22) 65084810</p>
-                    <p>+91 (22) 40024800</p>
-                  </div>
                 </div>
               </div>
             </div>
