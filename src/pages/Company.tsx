@@ -1,11 +1,27 @@
 import { RowBadge } from '../components/RowBadge';
 import { SubmissionForm } from '../components/SubmissionForm';
-import React, { useState } from 'react';
+import React from 'react';
 import { Page, ContactSource } from '../types';
 import { motion } from 'motion/react';
-import { Mail, Phone, MapPin, Send, ShieldCheck, Users, Globe, Landmark, Heart, BrainCircuit, Building2, Award, Calendar, CheckCircle2, ArrowRight, Clock, FileText } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  ShieldCheck,
+  Users,
+  Globe,
+  Landmark,
+  Building2,
+  Award,
+  Calendar,
+  Briefcase,
+  Wallet,
+  Handshake,
+  HeartHandshake,
+  Cpu,
+} from 'lucide-react';
 
-export function Company({ setPage, contactSource, navigateToContact }: { setPage: (page: Page) => void; contactSource: ContactSource | null; navigateToContact: (source: ContactSource) => void }) {
+export function Company({ setPage, contactSource }: { setPage: (page: Page) => void; contactSource: ContactSource | null; navigateToContact: (source: ContactSource) => void }) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -17,11 +33,12 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       <section className="pt-20 pb-16 bg-slate-50 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
+            <div className="mb-3"><RowBadge row="16" /></div>
             <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-              <RowBadge row="16" />Two decades of trust, execution, and impact.
+              Two decades of trust, execution, and impact.
             </h1>
             <p className="text-xl text-slate-600 leading-relaxed">
-              SPC Management Services was founded in 2004 on the belief that great strategy fails without the right people to execute it. We bridge that gap across Government, Development Sector, Public Health, and Corporate organizations.
+              SPC Management Services was founded in 2004 on the belief that great strategy fails without the right people to execute it. We bridge that gap across Government, Development Sector, Public Health, and Corporate organisations.
             </p>
           </div>
         </div>
@@ -32,7 +49,8 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
             <div className="md:col-span-2">
-              <h2 className="text-3xl font-bold text-slate-900 mb-8"><RowBadge row="16A" />Our Story</h2>
+              <div className="mb-2"><RowBadge row="16A" /></div>
+              <h2 className="text-3xl font-bold text-slate-900 mb-8">Our Story</h2>
               <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                 <p>
                   We started our journey in 2004 with a modest beginning. Today, after two decades, we have grown from a specialist recruitment firm into a comprehensive workforce solutions partner serving India's most demanding sectors.
@@ -51,8 +69,9 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
 
             {/* Key Facts */}
             <div>
-              <div className="bg-slate-50 rounded-2xl border border-slate-200 p-8 sticky top-28">
-                <h3 className="text-lg font-bold text-slate-900 mb-6"><RowBadge row="16B" />Key Facts</h3>
+              <div className="relative bg-slate-50 rounded-2xl border border-slate-200 p-8 sticky top-28">
+                <RowBadge row="16B" pin="top-right" />
+                <h3 className="text-lg font-bold text-slate-900 mb-6">Key Facts</h3>
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 pb-6 border-b border-slate-200">
                     <Calendar className="w-5 h-5 text-emerald-600 shrink-0" />
@@ -92,7 +111,8 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       {/* Vision */}
       <section className="py-16 bg-[#073f51] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-medium text-[#00b1d9] uppercase tracking-wider mb-6"><RowBadge row="16C" />Our Vision</p>
+          <div className="flex justify-center mb-3"><RowBadge row="16C" /></div>
+          <p className="text-sm font-medium text-[#00b1d9] uppercase tracking-wider mb-6">Our Vision</p>
           <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed text-[#effbff]">
             "To be a trusted partner to organisations, known for our integrity, expertise and commitment to delivering results with a strong sense of social responsibility."
           </blockquote>
@@ -102,36 +122,28 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       {/* What We Do */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-6"><RowBadge row="16D" />What We Do</h2>
+          <div className="mb-2"><RowBadge row="16D" /></div>
+          <h2 className="text-3xl font-bold text-slate-900 mb-6">What We Do</h2>
           <p className="text-lg text-slate-600 max-w-3xl mb-12">
             We help organisations recruit, deploy and manage people, strengthen HR processes and deliver programmes effectively. Our services combine recruitment expertise, workforce management, HR outsourcing and management consulting.
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             {[
-              { icon: Users, color: 'blue', title: 'Recruitment & Talent Acquisition', desc: 'Executive search, leadership hiring, specialist recruitment and large-scale recruitment across sectors and locations.' },
-              { icon: ShieldCheck, color: 'emerald', title: 'Staffing & Workforce Management', desc: 'Project-based and contract staffing, workforce deployment, onboarding and employee lifecycle management across India.' },
-              { icon: Heart, color: 'purple', title: 'Payroll, Compliance & HR Outsourcing', desc: 'Technology-enabled payroll processing, statutory compliance and outsourced HR operations for organisations of different sizes.' },
-              { icon: Globe, color: 'amber', title: 'Technical Assistance & Programme Support', desc: 'Recruitment, personnel management, finance and logistics support for government, UN and international development programmes.' },
-              { icon: BrainCircuit, color: 'slate', title: 'HR & Management Consulting', desc: 'Performance management, compensation benchmarking, competency mapping, organisational restructuring and technology-enabled HR solutions.' },
-              { icon: Landmark, color: 'rose', title: 'Project Management & CSR Advisory', desc: 'Project planning and management support, CSR policy development and advisory services for corporate and public sector organisations.' },
+              { icon: Users, title: 'Recruitment & Talent Acquisition', desc: 'Executive search, leadership hiring, specialist recruitment and large-scale recruitment across sectors and locations.' },
+              { icon: Briefcase, title: 'Staffing & Workforce Management', desc: 'Project-based and contract staffing, workforce deployment, onboarding and employee lifecycle management across India.' },
+              { icon: Wallet, title: 'Payroll, Compliance & HR Outsourcing', desc: 'Technology-enabled payroll processing, statutory compliance and outsourced HR operations for organisations of different sizes.' },
+              { icon: Globe, title: 'Technical Assistance & Programme Support', desc: 'Recruitment, personnel management, finance and logistics support for government, UN and international development programmes.' },
+              { icon: Handshake, title: 'HR & Management Consulting', desc: 'Performance management, compensation benchmarking, competency mapping, organisational restructuring and technology-enabled HR solutions.' },
+              { icon: HeartHandshake, title: 'Project Management & CSR Advisory', desc: 'Project planning and management support, CSR policy development and advisory services for corporate and public sector organisations.' },
             ].map((service) => {
               const Icon = service.icon;
-              const colors: Record<string, { bg: string; text: string }> = {
-                blue: { bg: 'bg-blue-50', text: 'text-blue-600' },
-                emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600' },
-                purple: { bg: 'bg-purple-50', text: 'text-purple-600' },
-                amber: { bg: 'bg-amber-50', text: 'text-amber-600' },
-                slate: { bg: 'bg-slate-100', text: 'text-slate-700' },
-                rose: { bg: 'bg-rose-50', text: 'text-rose-600' },
-              };
-              const c = colors[service.color];
               return (
                 <div key={service.title} className="group cursor-pointer" onClick={() => setPage('solutions')}>
-                  <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform`}>
+                  <div className="w-12 h-12 bg-cyan-50 text-[#006b83] rounded-xl flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-emerald-600 transition-colors">{service.title}</h3>
-                  <p className="text-slate-600 text-sm">{service.desc}</p>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 group-hover:text-[#006b83] transition-colors">{service.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{service.desc}</p>
                 </div>
               );
             })}
@@ -142,20 +154,26 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       {/* Why SPC */}
       <section className="py-16 bg-slate-50 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-bold text-slate-900 mb-12"><RowBadge row="16E" />Why SPC</h2>
+          <div className="mb-2"><RowBadge row="16E" /></div>
+          <h2 className="text-3xl font-bold text-slate-900 mb-12">Why SPC</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
-              { title: '22 Years of Experience', desc: 'More than two decades of experience across recruitment, staffing, HR and programme support.' },
-              { title: 'Pan-India Reach', desc: 'Experience of managing recruitment and workforce assignments across multiple states and remote locations.' },
-              { title: 'Technology Enabled Delivery', desc: 'Using recruitment systems, payroll technology, HRMS and digital solutions to improve operational efficiency.' },
-              { title: 'Client Focused Approach', desc: 'Working closely with clients to understand their requirements and deliver practical, need based solutions.' },
-            ].map((item) => (
-              <div key={item.title} className="bg-white p-6 rounded-xl border border-slate-200">
-                <CheckCircle2 className="w-7 h-7 text-emerald-600 mb-4" />
-                <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
-                <p className="text-slate-600 text-sm">{item.desc}</p>
-              </div>
-            ))}
+              { icon: Award, title: '22 Years of Experience', desc: 'More than two decades of experience across recruitment, staffing, HR and programme support.' },
+              { icon: MapPin, title: 'Pan-India Reach', desc: 'Experience of managing recruitment and workforce assignments across multiple states and remote locations.' },
+              { icon: Cpu, title: 'Technology Enabled Delivery', desc: 'Using recruitment systems, payroll technology, HRMS and digital solutions to improve operational efficiency.' },
+              { icon: Users, title: 'Client Focused Approach', desc: 'Working closely with clients to understand their requirements and deliver practical, need based solutions.' },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div key={item.title} className="bg-white p-6 rounded-xl border border-slate-200">
+                  <div className="w-10 h-10 bg-cyan-50 text-[#006b83] rounded-lg flex items-center justify-center mb-4">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
+                  <p className="text-slate-600 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -166,9 +184,9 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
           <h2 className="text-3xl font-bold text-slate-900 mb-12">Sectors we serve</h2>
           <div className="grid md:grid-cols-4 gap-6">
             {[
-              { icon: Landmark, title: 'Government', desc: 'Ministry programs, public sector initiatives, and state/central government projects.' },
-              { icon: Globe, title: 'Development Sector', desc: 'NGOs, INGOs, UN agencies, and international development organizations.' },
-              { icon: Building2, title: 'Public Health', desc: 'Healthcare workforce recruitment and public health program support.' },
+              { icon: Landmark, title: 'Government', desc: 'Ministry programmes, public sector initiatives, and state/central government projects.' },
+              { icon: Globe, title: 'Development Sector', desc: 'NGOs, INGOs, UN agencies, and international development organisations.' },
+              { icon: Building2, title: 'Public Health', desc: 'Healthcare workforce recruitment and public health programme support.' },
               { icon: Users, title: 'Corporate', desc: 'Recruitment, HR outsourcing, and consulting for enterprises.' },
             ].map((sector) => {
               const Icon = sector.icon;
@@ -188,8 +206,8 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
-            <h2 className="text-3xl font-bold text-slate-900 mb-4">Organizations that trust SPC</h2>
-            <p className="text-lg text-slate-600">From Fortune 500 companies to UN agencies, we've partnered with organizations across sectors with the same commitment to every engagement.</p>
+            <h2 className="text-3xl font-bold text-slate-900 mb-4">Organisations that trust SPC</h2>
+            <p className="text-lg text-slate-600">From Fortune 500 companies to UN agencies, we've partnered with organisations across sectors with the same commitment to every engagement.</p>
           </div>
 
           {/* Featured / Marquee Clients */}
@@ -212,28 +230,28 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
             ))}
           </div>
 
-          {/* All Clients Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+          {/* All Clients Grid (4x4 balanced) */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {[
-              { name: 'UNFPA', initials: 'UN', color: 'text-blue-600', bg: 'bg-blue-50', border: 'border-blue-100' },
-              { name: 'Jubilant', initials: 'J', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'Save the Children', initials: 'SC', color: 'text-red-600', bg: 'bg-red-50', border: 'border-red-100' },
-              { name: 'Voltas Limited', initials: 'V', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'World Vision', initials: 'WV', color: 'text-amber-600', bg: 'bg-amber-50', border: 'border-amber-100' },
-              { name: 'ORIX', initials: 'O', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'SIDBI', initials: 'S', color: 'text-emerald-600', bg: 'bg-emerald-50', border: 'border-emerald-100' },
-              { name: 'Visteon', initials: 'Vi', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'CRY', initials: 'C', color: 'text-rose-600', bg: 'bg-rose-50', border: 'border-rose-100' },
-              { name: 'Kawasaki', initials: 'K', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'FISME', initials: 'F', color: 'text-indigo-600', bg: 'bg-indigo-50', border: 'border-indigo-100' },
-              { name: 'Bajaj Industries', initials: 'BI', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'IDEI', initials: 'ID', color: 'text-teal-600', bg: 'bg-teal-50', border: 'border-teal-100' },
-              { name: 'GVK Pharma', initials: 'GVK', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
-              { name: 'PHFI', initials: 'PH', color: 'text-cyan-600', bg: 'bg-cyan-50', border: 'border-cyan-100' },
-              { name: 'Bakson\'s', initials: 'B', color: 'text-slate-600', bg: 'bg-slate-50', border: 'border-slate-200' },
+              { name: 'UNFPA', initials: 'UN' },
+              { name: 'Jubilant', initials: 'J' },
+              { name: 'Save the Children', initials: 'SC' },
+              { name: 'Voltas Limited', initials: 'V' },
+              { name: 'World Vision', initials: 'WV' },
+              { name: 'ORIX', initials: 'O' },
+              { name: 'SIDBI', initials: 'S' },
+              { name: 'Visteon', initials: 'Vi' },
+              { name: 'CRY', initials: 'C' },
+              { name: 'Kawasaki', initials: 'K' },
+              { name: 'FISME', initials: 'F' },
+              { name: 'Bajaj Industries', initials: 'BI' },
+              { name: 'IDEI', initials: 'ID' },
+              { name: 'GVK Pharma', initials: 'GVK' },
+              { name: 'PHFI', initials: 'PH' },
+              { name: "Bakson's", initials: 'B' },
             ].map((client) => (
-              <div key={client.name} className={`${client.bg} border ${client.border} rounded-xl px-4 py-4 flex items-center gap-3 hover:shadow-sm transition-all`}>
-                <div className={`w-9 h-9 rounded-lg ${client.bg} ${client.color} flex items-center justify-center font-bold text-xs shrink-0`}>
+              <div key={client.name} className="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-4 flex items-center gap-3 hover:bg-white hover:shadow-sm transition-all">
+                <div className="w-9 h-9 rounded-lg bg-[#073f51]/10 text-[#073f51] flex items-center justify-center font-bold text-xs shrink-0">
                   {client.initials}
                 </div>
                 <span className="text-slate-700 font-medium text-sm leading-tight">{client.name}</span>
@@ -256,7 +274,8 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
           )}
           <div className="grid md:grid-cols-2 gap-16">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-6"><RowBadge row="16F" />Let's Discuss Your Requirements</h2>
+              <div className="mb-2"><RowBadge row="16F" /></div>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">Let's Discuss Your Requirements</h2>
               <p className="text-slate-600 mb-10">
                 Whether you are looking for recruitment support, workforce management, payroll and compliance services or programme support, we would be happy to understand your needs and explore how SPC can help.
               </p>
@@ -295,7 +314,7 @@ export function Company({ setPage, contactSource, navigateToContact }: { setPage
               </div>
             </div>
 
-            {/* Contact Form / Success State */}
+            {/* Contact Form */}
             <div className="bg-slate-50 p-8 rounded-2xl border border-slate-200">
               <h3 className="text-xl font-bold text-slate-900 mb-6">Send an Inquiry</h3>
               <SubmissionForm kind="inquiries" source={contactSource} />

@@ -1,11 +1,26 @@
-import { Users, Briefcase, Wallet, Globe, BrainCircuit, Landmark, ClipboardList, UserPlus, Rocket, Settings2, Banknote, ShieldCheck, FileBarChart, TrendingUp } from 'lucide-react';
+import {
+  Users,
+  Briefcase,
+  Wallet,
+  Globe,
+  Handshake,
+  HeartHandshake,
+  ClipboardList,
+  UserPlus,
+  Rocket,
+  Settings2,
+  Banknote,
+  ShieldCheck,
+  FileBarChart,
+  TrendingUp,
+} from 'lucide-react';
 
 export type SolutionId = 'recruitment' | 'staffing' | 'payroll' | 'hr-consulting' | 'technical' | 'project-csr';
 
 export type Solution = {
   id: SolutionId;
   icon: any;
-  color: 'blue' | 'emerald' | 'purple' | 'amber' | 'slate' | 'rose';
+  color: 'teal';
   /** Name used on the Solutions page, About page and in the popup */
   title: string;
   /** Card text on the Solutions page */
@@ -21,7 +36,7 @@ export const solutions: Record<SolutionId, Solution> = {
   recruitment: {
     id: 'recruitment',
     icon: Users,
-    color: 'blue',
+    color: 'teal',
     title: 'Recruitment & Talent Acquisition',
     solutionsDesc: 'Technology enabled Recruitment for Specialist roles, leadership and high volume hiring for corporate organisations, government programmes and development sector organisations.',
     exploreLabel: 'Explore Recruitment',
@@ -39,7 +54,7 @@ export const solutions: Record<SolutionId, Solution> = {
   staffing: {
     id: 'staffing',
     icon: Briefcase,
-    color: 'emerald',
+    color: 'teal',
     title: 'Staffing & Workforce Management',
     solutionsDesc: 'Flexible staffing, Contract workforce deployment, Contract-to-Hire (C2H) positions, Onboarding and Employee lifecycle management to meet changing operational needs.',
     exploreLabel: 'Explore Staffing',
@@ -52,7 +67,7 @@ export const solutions: Record<SolutionId, Solution> = {
   payroll: {
     id: 'payroll',
     icon: Wallet,
-    color: 'purple',
+    color: 'teal',
     title: 'Payroll, Compliance & HR Outsourcing',
     solutionsDesc: 'Reliable Payroll administration, Statutory compliance and Outsourced HR operations to help organisations manage their workforce optimally and efficiently.',
     exploreLabel: 'Explore Payroll & HR Outsourcing',
@@ -66,8 +81,8 @@ export const solutions: Record<SolutionId, Solution> = {
   },
   'hr-consulting': {
     id: 'hr-consulting',
-    icon: BrainCircuit,
-    color: 'amber',
+    icon: Handshake,
+    color: 'teal',
     title: 'HR & Management Consulting',
     solutionsDesc: 'Compensation benchmarking, HR policies, Organisational Development and Management advisory to strengthen people practices and organisational performance.',
     exploreLabel: 'Explore Consulting',
@@ -81,7 +96,7 @@ export const solutions: Record<SolutionId, Solution> = {
   technical: {
     id: 'technical',
     icon: Globe,
-    color: 'slate',
+    color: 'teal',
     title: 'Technical Assistance & Programme Management Support',
     solutionsDesc: 'HR, finance, logistics and operational support for government programmes, UN and International agencies and Development sector organisations.',
     exploreLabel: 'Explore Programme Management Support',
@@ -92,8 +107,8 @@ export const solutions: Record<SolutionId, Solution> = {
   },
   'project-csr': {
     id: 'project-csr',
-    icon: Landmark,
-    color: 'rose',
+    icon: HeartHandshake,
+    color: 'teal',
     title: 'Project Management & CSR Advisory',
     solutionsDesc: 'CSR strategy, programme design and implementation support to help organisations plan and deliver social impact initiatives.',
     exploreLabel: 'Explore Project Management and Advisory',
@@ -130,10 +145,5 @@ export const lifecycle = [
 ];
 
 export const colorClasses: Record<Solution['color'], { bg: string; text: string; btn: string }> = {
-  blue: { bg: 'bg-blue-50', text: 'text-blue-600', btn: 'bg-blue-600 hover:bg-blue-700' },
-  emerald: { bg: 'bg-emerald-50', text: 'text-emerald-600', btn: 'bg-emerald-600 hover:bg-emerald-700' },
-  purple: { bg: 'bg-purple-50', text: 'text-purple-600', btn: 'bg-purple-600 hover:bg-purple-700' },
-  amber: { bg: 'bg-amber-50', text: 'text-amber-600', btn: 'bg-amber-600 hover:bg-amber-700' },
-  slate: { bg: 'bg-slate-100', text: 'text-slate-700', btn: 'bg-slate-800 hover:bg-slate-900' },
-  rose: { bg: 'bg-rose-50', text: 'text-rose-600', btn: 'bg-rose-600 hover:bg-rose-700' },
+  teal: { bg: 'bg-cyan-50', text: 'text-[#006b83]', btn: 'bg-[#006b83] hover:bg-[#00849f]' },
 };

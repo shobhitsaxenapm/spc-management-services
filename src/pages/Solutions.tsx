@@ -3,14 +3,18 @@ import { SubmissionForm } from '../components/SubmissionForm';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { motion, AnimatePresence } from 'motion/react';
-import { Building2, Globe, Landmark, ArrowRight, CheckCircle2, X, Users, ShieldCheck, BrainCircuit, Heart, Search, FileText, ClipboardCheck, Handshake } from 'lucide-react';
+import { ArrowRight, X, Search, FileText, ClipboardCheck, Handshake } from 'lucide-react';
 import { solutions, solutionsOrder, lifecycle, colorClasses, SolutionId } from '../data/solutions';
 import { SolutionModal } from '../components/SolutionModal';
 import { LifecycleStrip } from '../components/LifecycleStrip';
 
-export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
+export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedSolution, setSelectedSolution] = useState<SolutionId | null>(null);
+
+  const heroLifecycle = lifecycle
+    .filter((step) => ['Recruit', 'Deploy', 'Manage', 'Payments', 'Comply', 'Report'].includes(step.label))
+    .map((step) => (step.label === 'Payments' ? { ...step, label: 'Pay' } : step));
 
   return (
     <motion.div
@@ -24,8 +28,9 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
+              <div className="mb-3"><RowBadge row="17" /></div>
               <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
-                <RowBadge row="17" />Integrated Workforce &amp; Management Solutions
+                Integrated Workforce &amp; Management Solutions
               </h1>
               <p className="text-xl text-slate-600 leading-relaxed mb-8">
                 From talent acquisition and workforce operations to institutional programme support, SPC helps organisations recruit, deploy and manage people, strengthen processes and deliver results.
@@ -37,9 +42,10 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
                 Discuss your requirements <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
-              <p className="text-xs font-semibold text-slate-400 uppercase tracking-[0.2em] mb-6 text-center"><RowBadge row="17A" />The workforce lifecycle</p>
-              <LifecycleStrip steps={lifecycle.filter((step) => ['Recruit', 'Deploy', 'Manage', 'Payments', 'Comply', 'Report'].includes(step.label)).map((step) => step.label === 'Payments' ? { ...step, label: 'Pay' } : step)} />
+            <div className="relative bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+              <RowBadge row="17A" pin="top-right" />
+              <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] mb-6 text-center">The workforce lifecycle</p>
+              <LifecycleStrip steps={heroLifecycle} layout="grid3" />
             </div>
           </div>
         </div>
@@ -54,14 +60,19 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
               const Icon = s.icon;
               const c = colorClasses[s.color];
               return (
-                <div key={id} className="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow flex flex-col">
+                <div key={id} className="relative bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md hover:border-cyan-200 transition-all flex flex-col">
+                  <RowBadge row={index < 4 ? '17B' : '17C'} pin="top-right" />
                   <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-6`}>
                     <Icon className="w-6 h-6" />
                   </div>
-                  <h3 className="text-xl font-bold text-slate-900 mb-3"><RowBadge row={index < 4 ? '17B' : '17C'} />{index + 1}. {s.title}</h3>
-                  <p className="text-slate-600 mb-6 flex-1">{s.solutionsDesc}</p>
-                  <button onClick={() => setSelectedSolution(id)} className={`${c.text} font-medium flex items-center gap-1 hover:gap-2 transition-all self-start`}>
-                    {s.exploreLabel} <ArrowRight className="w-4 h-4" />
+                  <h3 className="text-xl font-bold text-slate-900 mb-3">{index + 1}. {s.title}</h3>
+                  <p className="text-slate-600 mb-6 flex-1 leading-relaxed">{s.solutionsDesc}</p>
+                  <button
+                    onClick={() => setSelectedSolution(id)}
+                    className={`${c.text} font-medium w-full pt-4 border-t border-slate-100 flex items-center justify-between gap-3 text-left group`}
+                  >
+                    <span className="leading-snug">{s.exploreLabel}</span>
+                    <ArrowRight className="w-4 h-4 shrink-0 group-hover:translate-x-1 transition-transform" />
                   </button>
                 </div>
               );
@@ -71,7 +82,7 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
       </section>
 
       {/* How We Work */}
-      <section className="py-16 md:py-24">
+      <section className="py-16 md:py-24 border-t border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-16">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">How we work</h2>
@@ -80,7 +91,7 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
 
           <div className="grid md:grid-cols-4 gap-8">
             {[
-              { step: '01', icon: Search, title: 'Understand', desc: 'We start by understanding your sector, program, organizational context, and specific workforce challenges before proposing anything.' },
+              { step: '01', icon: Search, title: 'Understand', desc: 'We start by understanding your sector, programme, organisational context, and specific workforce challenges before proposing anything.' },
               { step: '02', icon: FileText, title: 'Assess', desc: 'We evaluate talent availability, timelines, compliance requirements, and budget constraints to give you a realistic picture.' },
               { step: '03', icon: ClipboardCheck, title: 'Execute', desc: 'We deploy our teams, begin sourcing or operations, and manage the process end-to-end with regular reporting.' },
               { step: '04', icon: Handshake, title: 'Support', desc: 'We stay engaged beyond deployment. Onboarding support, performance tracking, and issue resolution are part of every engagement.' },
@@ -102,28 +113,32 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
       {/* Proof - Execution Numbers */}
       <section className="py-12 md:py-16 bg-[#073f51] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 text-center">
             <div>
-              <div className="text-4xl font-bold text-[#00b1d9] mb-2">20+</div>
-              <div className="text-sm text-[#d9f5fc]">Years of execution</div>
+              <div className="text-3xl font-bold text-[#00b1d9] mb-2">Since 2004</div>
+              <div className="text-sm text-[#d9f5fc]">Two decades of experience</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-[#00b1d9] mb-2">10,000+</div>
-              <div className="text-sm text-[#d9f5fc]">Professionals deployed</div>
+              <div className="text-3xl font-bold text-[#00b1d9] mb-2">25,000+</div>
+              <div className="text-sm text-[#d9f5fc]">Hirings</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-[#00b1d9] mb-2">50+</div>
-              <div className="text-sm text-[#d9f5fc]">Programs supported</div>
+              <div className="text-3xl font-bold text-[#00b1d9] mb-2">10,000+</div>
+              <div className="text-sm text-[#d9f5fc]">Deployments</div>
             </div>
             <div>
-              <div className="text-4xl font-bold text-[#00b1d9] mb-2">Pan-India</div>
-              <div className="text-sm text-[#d9f5fc]">Recruitment reach</div>
+              <div className="text-3xl font-bold text-[#00b1d9] mb-2">50+</div>
+              <div className="text-sm text-[#d9f5fc]">Major programmes supported</div>
+            </div>
+            <div className="col-span-2 md:col-span-1">
+              <div className="text-3xl font-bold text-[#00b1d9] mb-2">Pan-India</div>
+              <div className="text-sm text-[#d9f5fc]">Talent &amp; programme reach</div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Feasibility Assessment (redesigned) */}
+      {/* Feasibility Assessment */}
       <section className="py-16 md:py-24 bg-slate-50 border-t border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
@@ -156,7 +171,7 @@ export function Solutions({ setPage, navigateToContact }: { setPage: (page: Page
       <section className="py-16 md:py-20 bg-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl font-bold mb-4">Have a workforce challenge?</h2>
-          <p className="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">Whether it's a large-scale recruitment drive, an HR outsourcing decision, or staffing a government program, our team is ready to help.</p>
+          <p className="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">Whether it's a large-scale recruitment drive, an HR outsourcing decision, or staffing a government programme, our team is ready to help.</p>
           <button
             onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Bottom CTA', ctaName: 'Get in Touch' })}
             className="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-medium transition-all shadow-lg shadow-emerald-900/20 inline-flex items-center gap-2"

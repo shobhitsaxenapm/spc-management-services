@@ -34,7 +34,10 @@ export function SolutionModal({ solution, onClose, navigateToContact, sourcePage
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${c.bg} ${c.text}`}>
                   <Icon className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-slate-900"><RowBadge row={`13 · ${modalRows[solution.id]}`} />{solution.title}</h3>
+                <div>
+                  <div className="mb-1"><RowBadge row={`13 · ${modalRows[solution.id]}`} /></div>
+                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">{solution.title}</h3>
+                </div>
               </div>
               <button aria-label="Close" onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
                 <X className="w-5 h-5" />

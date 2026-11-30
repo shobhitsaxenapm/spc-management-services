@@ -1,7 +1,7 @@
 import { RowBadge } from './RowBadge';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
-import { Building2, ChevronRight, Globe, Users, ArrowRight, FileText, BarChart3, Briefcase, Mail, MapPin, Phone, Linkedin, Twitter, Menu, X } from 'lucide-react';
+import { ChevronRight, Mail, MapPin, Phone, Linkedin, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SPCLogo } from './SPCLogo';
 
@@ -27,11 +27,11 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between h-20 items-center">
             {/* Logo */}
-            <div className="flex items-center gap-3 lg:gap-5 shrink-0">
+            <div className="flex items-center gap-3 lg:gap-4 shrink-0">
               <div className="cursor-pointer" onClick={() => setPage('home')}>
                 <SPCLogo size="md" />
               </div>
-              <RowBadge row="2" className="!mr-0" />
+              <RowBadge row="2" />
             </div>
 
             {/* Desktop Menu */}
@@ -40,7 +40,7 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
               <NavLink active={currentPage === 'talent'} onClick={() => setPage('talent')}>Careers</NavLink>
               <NavLink active={currentPage === 'insights'} onClick={() => setPage('insights')}>Insights</NavLink>
               <NavLink active={currentPage === 'company'} onClick={() => setPage('company')}>About</NavLink>
-              
+
               <div className="flex items-center gap-4 ml-4 pl-4 border-l border-slate-200">
                 <button
                   onClick={() => navigateToContact({ sourcePage: currentPage, sourceSection: 'Navigation', ctaName: 'Get in Touch' })}
@@ -100,9 +100,9 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
       <footer className="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
-            
+
             {/* Column 1: About & Social */}
-            <div className="col-span-1 md:col-span-4 pr-0 md:pr-8">
+            <div className="col-span-1 md:col-span-5 pr-0 md:pr-8">
               <div className="mb-6">
                 <SPCLogo size="sm" dark />
               </div>
@@ -115,17 +115,20 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
                 </p>
               </div>
               <div className="flex gap-4 mt-8">
-                <a href="https://www.linkedin.com/company/spc-management-services/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-colors">
+                <a
+                  href="https://www.linkedin.com/company/spc-management-services/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="SPC Management Services on LinkedIn"
+                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-colors"
+                >
                   <Linkedin className="w-4 h-4" />
-                </a>
-                <a href="#" className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-colors">
-                  <Twitter className="w-4 h-4" />
                 </a>
               </div>
             </div>
-            
+
             {/* Column 2: Quick Links */}
-            <div className="col-span-1 md:col-span-2">
+            <div className="col-span-1 md:col-span-3 md:pl-6">
               <h4 className="text-white font-semibold mb-6">Quick Links</h4>
               <ul className="space-y-4 text-sm text-slate-400">
                 <li><button onClick={() => setPage('home')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> Home</button></li>
@@ -137,7 +140,7 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
             </div>
 
             {/* Column 3: Corporate Office */}
-            <div className="col-span-1 md:col-span-6">
+            <div className="col-span-1 md:col-span-4">
               <h4 className="text-white font-semibold mb-6">Corporate Office</h4>
               <div className="space-y-5 text-sm text-slate-400">
                 <div className="flex items-start gap-3">
@@ -150,9 +153,7 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <div>
-                    <p>011-42878175</p>
-                  </div>
+                  <p>011-42878175</p>
                 </div>
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />

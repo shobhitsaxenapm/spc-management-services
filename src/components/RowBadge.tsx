@@ -5,14 +5,23 @@ import { srsRows } from '../data/srsRows';
 /**
  * Review marker: a small circle with the SRS spreadsheet row number.
  * On hover it shows the earlier text and what it was changed to.
- * Only used on the srs-row-markers branch.
+ * Used on review branches only.
  */
-export function RowBadge({ row, className = '', floating = false }: { row: string; className?: string; floating?: boolean }) {
+export function RowBadge({
+  row,
+  className = '',
+  floating = false,
+  pin,
+}: {
+  row: string;
+  className?: string;
+  floating?: boolean;
+  pin?: 'top-left' | 'top-right';
+}) {
   const ref = useRef<HTMLSpanElement>(null);
   const closeTimer = useRef<number | undefined>(undefined);
   const [pos, setPos] = useState<{ top: number; left: number; above: boolean } | null>(null);
 
-  // "13 · 17D" shows both entries
   const keys = row.split('·').map((k) => k.trim()).filter((k) => srsRows[k]);
   const entries = keys.map((k) => ({ key: k, info: srsRows[k] }));
 
@@ -29,6 +38,14 @@ export function RowBadge({ row, className = '', floating = false }: { row: strin
     closeTimer.current = window.setTimeout(() => setPos(null), 120);
   };
 
+  const resolvedPin = pin ?? (floating ? 'top-left' : undefined);
+  const positionClass =
+    resolvedPin === 'top-left'
+      ? 'absolute top-3 left-3 z-20'
+      : resolvedPin === 'top-right'
+        ? 'absolute top-4 right-4 z-20'
+        : 'inline-flex align-middle';
+
   return (
     <>
       <span
@@ -37,7 +54,7 @@ export function RowBadge({ row, className = '', floating = false }: { row: strin
         onMouseLeave={close}
         onClick={(e) => e.stopPropagation()}
         aria-label={`SRS row ${row}`}
-        className={`${floating ? 'absolute top-3 left-3 z-20' : 'inline-flex mr-2 align-middle'} inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow ring-2 ring-white leading-none select-none cursor-help ${className}`}
+        className={`${positionClass} inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold shadow ring-2 ring-white leading-none select-none cursor-help shrink-0 ${className}`}
       >
         {row}
       </span>
