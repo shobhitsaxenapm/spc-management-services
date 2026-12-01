@@ -30,14 +30,14 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       className="flex flex-col bg-white min-h-screen"
     >
       {/* Hero */}
-      <section className="pt-20 pb-16 bg-slate-50 border-b border-slate-200">
+      <section className="pt-20 pb-16 bg-gradient-to-br from-[#073f51] via-[#094a5e] to-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <div className="mb-3"><RowBadge row="16" /></div>
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
               Two decades of trust, execution, and impact.
             </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
+            <p className="text-xl text-[#d9f5fc] leading-relaxed">
               SPC Management Services was founded in 2004 on the belief that great strategy fails without the right people to execute it. We bridge that gap across Government, Development Sector, Public Health, and Corporate organisations.
             </p>
           </div>
@@ -152,7 +152,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       </section>
 
       {/* Why SPC */}
-      <section className="py-16 bg-slate-50 border-y border-slate-200">
+      <section className="py-16 bg-slate-100/80 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-2"><RowBadge row="16E" /></div>
           <h2 className="text-3xl font-bold text-slate-900 mb-12">Why SPC</h2>
@@ -179,7 +179,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       </section>
 
       {/* Sectors */}
-      <section className="py-16 bg-slate-50">
+      <section className="py-16 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-900 mb-12">Sectors we serve</h2>
           <div className="grid md:grid-cols-4 gap-6">
@@ -191,7 +191,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
             ].map((sector) => {
               const Icon = sector.icon;
               return (
-                <div key={sector.title} className="bg-white p-6 rounded-xl border border-slate-200">
+                <div key={sector.title} className="bg-slate-50/80 p-6 rounded-xl border border-slate-200">
                   <Icon className="w-8 h-8 text-emerald-600 mb-4" />
                   <h3 className="text-lg font-bold text-slate-900 mb-2">{sector.title}</h3>
                   <p className="text-slate-600 text-sm">{sector.desc}</p>
@@ -203,7 +203,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       </section>
 
       {/* Our Clients */}
-      <section className="py-20 bg-white">
+      <section className="py-20 bg-slate-100/80 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <h2 className="text-3xl font-bold text-slate-900 mb-4">Organisations that trust SPC</h2>
@@ -250,7 +250,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
               { name: 'PHFI', initials: 'PH' },
               { name: "Bakson's", initials: 'B' },
             ].map((client) => (
-              <div key={client.name} className="bg-slate-50 border border-slate-200/80 rounded-xl px-4 py-4 flex items-center gap-3 hover:bg-white hover:shadow-sm transition-all">
+              <div key={client.name} className="bg-white border border-slate-200/90 rounded-xl px-4 py-4 flex items-center gap-3 hover:shadow-sm transition-all">
                 <div className="w-9 h-9 rounded-lg bg-[#073f51]/10 text-[#073f51] flex items-center justify-center font-bold text-xs shrink-0">
                   {client.initials}
                 </div>
@@ -262,7 +262,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       </section>
 
       {/* Contact Section */}
-      <section id="contact-section" className="py-24 scroll-mt-24">
+      <section id="contact-section" className="py-24 bg-white scroll-mt-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {contactSource && (
             <div className="mb-8 p-4 bg-emerald-50 border border-emerald-100 rounded-xl flex items-center gap-3">

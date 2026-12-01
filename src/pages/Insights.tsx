@@ -16,13 +16,13 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       className="flex flex-col bg-white min-h-screen"
     >
       {/* Header */}
-      <section className="pt-20 pb-16 bg-slate-50 border-b border-slate-200">
+      <section className="pt-20 pb-16 bg-gradient-to-br from-[#073f51] via-[#094a5e] to-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+            <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
               What we're seeing across the sectors we serve.
             </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
+            <p className="text-xl text-[#d9f5fc] leading-relaxed">
               Perspectives, project highlights, and workforce observations drawn from SPC's work with Government, Development Sector, Public Health, and Corporate organizations in India.
             </p>
           </div>
@@ -30,7 +30,7 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       </section>
 
       {/* 1. Featured Quarterly Perspective */}
-      <section className="py-20 border-b border-slate-100">
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-xs font-semibold text-emerald-600 uppercase tracking-[0.15em] mb-8">Quarterly Perspective / Q2 2026</p>
 
@@ -95,7 +95,7 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       </section>
 
       {/* 2. Project Highlights (Case Studies) */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100">
+      <section className="py-20 bg-slate-100/80 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
             <div>
@@ -169,7 +169,7 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       </section>
 
       {/* 3. Sector Expertise - What SPC Observes */}
-      <section className="py-20 border-b border-slate-100">
+      <section className="py-20 bg-white border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-slate-900 mb-2">Hiring landscape by sector</h2>
@@ -251,7 +251,7 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       </section>
 
       {/* 4. Perspectives (Articles) */}
-      <section className="py-20 bg-slate-50 border-b border-slate-100">
+      <section className="py-20 bg-slate-100/80 border-b border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="mb-12">
             <h2 className="text-2xl font-bold text-slate-900 mb-2">Perspectives</h2>
@@ -297,27 +297,27 @@ export function Insights({ setPage, navigateToContact }: { setPage: (page: Page)
       </section>
 
       {/* 5. Subscribe + CTA */}
-      <section className="py-20 bg-slate-900 text-white">
+      <section className="py-20 bg-[#073f51] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-16 items-center">
             {/* Subscribe */}
             <div>
               <h2 className="text-2xl font-bold mb-3">Quarterly updates from SPC</h2>
-              <p className="text-slate-300 mb-6">
+              <p className="text-[#d9f5fc] mb-6">
                 We share one update per quarter with workforce observations, project highlights, and sector analysis. No spam, no weekly newsletters.
               </p>
               <SubmissionForm kind="subscriptions" dark />
             </div>
 
             {/* CTA */}
-            <div className="bg-slate-800 border border-slate-700 rounded-2xl p-8">
+            <div className="bg-[#0b5268]/70 border border-[#00b1d9]/25 rounded-2xl p-8">
               <h3 className="text-xl font-bold mb-3">Have a workforce challenge?</h3>
-              <p className="text-slate-300 text-sm mb-6">
+              <p className="text-[#d9f5fc] text-sm mb-6">
                 Whether it's a large-scale recruitment drive, an HR outsourcing decision, or staffing a government program, our team can help you plan.
               </p>
               <button
                 onClick={() => navigateToContact({ sourcePage: 'insights', sourceSection: 'Bottom CTA', ctaName: 'Talk to our team' })}
-                className="px-6 py-3 bg-white text-slate-900 rounded-lg font-medium hover:bg-slate-100 transition-colors inline-flex items-center gap-2 text-sm"
+                className="px-6 py-3 bg-white text-[#073f51] rounded-lg font-medium hover:bg-cyan-50 transition-colors inline-flex items-center gap-2 text-sm"
               >
                 Talk to our team <ArrowRight className="w-4 h-4" />
               </button>

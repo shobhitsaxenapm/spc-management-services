@@ -40,7 +40,7 @@ export function SubmissionForm({ kind, source, dark=false }: {kind:Kind;source?:
     // Assume form is always available for this demo
     setAvailable(true);
   },[]);
-  const inputStyle=`w-full px-4 py-2.5 rounded-lg border outline-none focus:ring-2 focus:ring-[#00b1d9] ${dark?'bg-slate-800 border-slate-600 text-white':'bg-white border-slate-300 text-slate-900'}`;
+  const inputStyle=`w-full px-4 py-2.5 rounded-lg border outline-none focus:ring-2 focus:ring-[#00b1d9] ${dark?'bg-white/10 border-white/25 text-white placeholder:text-slate-300':'bg-white border-slate-300 text-slate-900'}`;
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault(); if(sending.current)return;
     const formEl=e.currentTarget;
