@@ -71,14 +71,16 @@ export function RowBadge({
                 <span className="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold">{key === 'placeholder' ? '—' : key}</span>
                 <span className="text-sm font-semibold text-slate-900">{info.title}</span>
               </div>
-              <div className="mb-3">
+              <div className={info.after || info.note ? 'mb-3' : ''}>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Earlier</div>
                 <p className="text-[13px] leading-relaxed whitespace-pre-line bg-slate-50 border border-slate-200 rounded-lg p-3 text-slate-600">{info.before}</p>
               </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Changed to</div>
-                <p className="text-[13px] leading-relaxed whitespace-pre-line bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-slate-800">{info.after}</p>
-              </div>
+              {info.after && (
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Changed to</div>
+                  <p className="text-[13px] leading-relaxed whitespace-pre-line bg-emerald-50 border border-emerald-200 rounded-lg p-3 text-slate-800">{info.after}</p>
+                </div>
+              )}
               {info.note && <p className="mt-3 text-[12px] leading-relaxed text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">{info.note}</p>}
             </div>
           ))}

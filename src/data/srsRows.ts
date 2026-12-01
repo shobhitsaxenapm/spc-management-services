@@ -64,7 +64,7 @@ export const srsRows: Record<string, RowInfo> = {
   },
   '12': { title: 'Home · End Section', before: 'Insights from the field.', after: 'This is fine. We need an Admin control to change the topic periodically.', note: 'Heading unchanged. The admin control was agreed to be a separate phase and is NOT built yet.' },
   '13': { title: 'Solutions · Complete page', before: 'The entire content', after: "Will be aligned to Point 8 (A to H). Each click on 'Explore Solution' will take to the specific paragraph." },
-  '16': { title: 'About · First section', before: 'Two decades of trust, execution, and impact.', after: 'Two Decades of Trust… Keep it. Perfect.', note: 'No change requested.' },
+  '16': { title: 'About · First section', before: 'Two decades of trust, execution, and impact.', after: '' },
   '16A': {
     title: 'About · Our Story',
     before: "Established in 2004, SPC Management Services is an ISO 9001:2015 certified management consulting company registered under the Companies Act, 1956. Over two decades, we have grown from a specialist recruitment firm into a comprehensive workforce solutions partner serving India's most demanding sectors.\n\nToday, SPC operates as a recruitment partner, HR outsourcing provider, management consultant, and project implementation support organization. We serve Government ministries, UN-supported programs, international NGOs, public health initiatives, and corporate enterprises across India.\n\nOur approach is rooted in deep domain expertise, operational discipline, and an unwavering commitment to compliance and ethical practice. We go beyond filling positions. We ensure that the right people are in the right roles, enabling our clients to execute their most critical programs.",
