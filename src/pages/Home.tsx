@@ -204,7 +204,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
             </div>
 
             {[
-              { row: '9B', title: 'Government & Public Sector', icon: Landmark, img: '/government-programs.svg', alt: 'Government building', desc: 'Recruitment and workforce support for public programmes, institutions and government led initiatives, with structured processes and compliance focused delivery.' },
+              { row: '9B', title: 'Government & Public Sector', icon: Landmark, img: '/sectors/government.jpg', alt: 'Indian government building with tricolour flag', desc: 'Recruitment and workforce support for public programmes, institutions and government led initiatives, with structured processes and compliance focused delivery.' },
               { row: '9C', title: 'Social Impact', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international NGOs and development programmes working across India.' },
             ].map((card) => {
               const Icon = card.icon;
