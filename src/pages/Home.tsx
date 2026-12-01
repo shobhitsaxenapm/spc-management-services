@@ -1,5 +1,5 @@
 import { RowBadge } from '../components/RowBadge';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { ArticleReader } from '../components/ArticleReader';
 import { ArrowRight, Building2, Globe, Landmark, Award, MapPin, Calendar, ShieldCheck, Users, Briefcase } from 'lucide-react';
@@ -9,11 +9,27 @@ import { clientSectors, featuredClients } from '../data/clients';
 import { SolutionModal } from '../components/SolutionModal';
 import { LifecycleStrip } from '../components/LifecycleStrip';
 
+const industrialImages = [
+  { src: '/sectors/industrial-1.jpg', alt: 'Engineers walking through manufacturing plant floor' },
+  { src: '/sectors/industrial-2.jpg', alt: 'Warehouse and logistics team working in aisles' },
+  { src: '/sectors/industrial-3.jpg', alt: 'Industrial fabricators working on steel beam' },
+];
+
 export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
   const [selectedSolution, setSelectedSolution] = useState<SolutionId | null>(null);
   const [articleIndex, setArticleIndex] = useState<number | null>(null);
   const [showAllClients, setShowAllClients] = useState(false);
   const [clientTab, setClientTab] = useState(0);
+  const [industrialIdx, setIndustrialIdx] = useState(0);
+  const [industrialPaused, setIndustrialPaused] = useState(false);
+
+  useEffect(() => {
+    if (industrialPaused) return;
+    const timer = window.setInterval(() => {
+      setIndustrialIdx((prev) => (prev + 1) % industrialImages.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [industrialPaused]);
 
   const gateways = [
     { who: 'Organisations', label: 'Explore Workforce Solutions', icon: Building2, page: 'solutions' as Page },
@@ -148,8 +164,46 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
+            <div
+              className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900"
+              onClick={() => setPage('company')}
+              onMouseEnter={() => {
+                setIndustrialIdx((prev) => (prev + 1) % industrialImages.length);
+                setIndustrialPaused(true);
+              }}
+              onMouseLeave={() => setIndustrialPaused(false)}
+            >
+              <RowBadge pin="top-left" row="9A" />
+              <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+                {industrialImages.map((img, idx) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    aria-label={`Show industrial image ${idx + 1}`}
+                    onClick={() => setIndustrialIdx(idx)}
+                    className={`h-1.5 rounded-full transition-all ${industrialIdx === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
+                  />
+                ))}
+              </div>
+              {industrialImages.map((img, idx) => (
+                <img
+                  key={img.src}
+                  src={img.src}
+                  alt={img.alt}
+                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${industrialIdx === idx ? 'opacity-100' : 'opacity-0'}`}
+                />
+              ))}
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-900/15" />
+              <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
+                <Building2 className="w-8 h-8 text-emerald-400 mb-3" />
+                <h3 className="text-2xl font-bold text-white mb-2.5">Corporate &amp; Industrial</h3>
+                <p className="text-slate-200 text-sm leading-relaxed md:min-h-[5.25rem]">
+                  Recruitment, staffing and HR outsourcing for businesses seeking skilled talent, dependable workforce operations and scalable people solutions.
+                </p>
+              </div>
+            </div>
+
             {[
-              { row: '9A', title: 'Corporate & Industrial', icon: Building2, img: 'https://images.unsplash.com/photo-1742281693044-972b1a1760a4?q=80&w=1600&auto=format&fit=crop', alt: 'Manufacturing workers operating machinery', desc: 'Recruitment, staffing and HR outsourcing for businesses seeking skilled talent, dependable workforce operations and scalable people solutions.' },
               { row: '9B', title: 'Government & Public Sector', icon: Landmark, img: '/government-programs.svg', alt: 'Government building', desc: 'Recruitment and workforce support for public programmes, institutions and government led initiatives, with structured processes and compliance focused delivery.' },
               { row: '9C', title: 'Social Impact', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international NGOs and development programmes working across India.' },
             ].map((card) => {
