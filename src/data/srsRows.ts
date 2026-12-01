@@ -82,7 +82,6 @@ export const srsRows: Record<string, RowInfo> = {
     title: 'About · Get in Touch (last section)',
     before: 'Get in Touch\nWhether you need to scale a public health initiative, build a corporate leadership team, or outsource your HR operations, our experts are ready to help.\n\nCorporate Office (Delhi) + Mumbai Office address\nPhones: +91-11-26397200 (Delhi), +91 (22) 65084810 (Mumbai), +91 (22) 40024800 (Mumbai)',
     after: "Let's Discuss Your Requirements\nWhether you are looking for recruitment support, workforce management, payroll and compliance services or programme support, we would be happy to understand your needs and explore how SPC can help.\n\nRemove the address of Mumbai. Remove all the numbers given. Give one landline number 011-42878175.\n\nThe Send an Inquiry format is fine. After it is sent – an acknowledgement message pop-up: \"Thanks for reaching out to us. We shall contact you soon.\"",
-    note: 'Form submission is still a mock (no real email delivery).',
   },
   '17': {
     title: 'Solutions · Banner Headings',
