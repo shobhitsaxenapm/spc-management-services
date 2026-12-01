@@ -1,11 +1,8 @@
-import { RowBadge } from './RowBadge';
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { X, ArrowRight } from 'lucide-react';
 import { Solution, colorClasses } from '../data/solutions';
 import { ContactSource } from '../types';
-
-const modalRows: Record<string, string> = { recruitment: '17D', staffing: '17E', payroll: '17F', technical: '17G', 'hr-consulting': '17H', 'project-csr': 'placeholder' };
 
 export function SolutionModal({ solution, onClose, navigateToContact, sourcePage }: {
   solution: Solution | null;
@@ -34,10 +31,7 @@ export function SolutionModal({ solution, onClose, navigateToContact, sourcePage
                 <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${c.bg} ${c.text}`}>
                   <Icon className="w-6 h-6" />
                 </div>
-                <div>
-                  <div className="mb-1"><RowBadge row={`13 · ${modalRows[solution.id]}`} /></div>
-                  <h3 className="text-xl md:text-2xl font-bold text-slate-900">{solution.title}</h3>
-                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-slate-900">{solution.title}</h3>
               </div>
               <button aria-label="Close" onClick={onClose} className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-full transition-colors">
                 <X className="w-5 h-5" />

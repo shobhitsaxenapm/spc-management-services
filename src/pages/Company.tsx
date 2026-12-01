@@ -1,4 +1,3 @@
-import { RowBadge } from '../components/RowBadge';
 import { SubmissionForm } from '../components/SubmissionForm';
 import React from 'react';
 import { Page, ContactSource } from '../types';
@@ -33,7 +32,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       <section className="pt-20 pb-16 bg-gradient-to-br from-[#073f51] via-[#094a5e] to-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <div className="mb-3"><RowBadge row="16" /></div>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
               Two decades of trust, execution, and impact.
             </h1>
@@ -49,7 +47,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-16">
             <div className="md:col-span-2">
-              <div className="mb-2"><RowBadge row="16A" /></div>
               <h2 className="text-3xl font-bold text-slate-900 mb-8">Our Story</h2>
               <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                 <p>
@@ -70,7 +67,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
             {/* Key Facts */}
             <div>
               <div className="relative bg-slate-50 rounded-2xl border border-slate-200 p-8 sticky top-28">
-                <RowBadge row="16B" pin="top-right" />
                 <h3 className="text-lg font-bold text-slate-900 mb-6">Key Facts</h3>
                 <div className="space-y-6">
                   <div className="flex items-center gap-4 pb-6 border-b border-slate-200">
@@ -111,7 +107,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       {/* Vision */}
       <section className="py-16 bg-[#073f51] text-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="flex justify-center mb-3"><RowBadge row="16C" /></div>
           <p className="text-sm font-medium text-[#00b1d9] uppercase tracking-wider mb-6">Our Vision</p>
           <blockquote className="text-2xl md:text-3xl font-medium leading-relaxed text-[#effbff]">
             "To be a trusted partner to organisations, known for our integrity, expertise and commitment to delivering results with a strong sense of social responsibility."
@@ -122,7 +117,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       {/* What We Do */}
       <section className="py-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-2"><RowBadge row="16D" /></div>
           <h2 className="text-3xl font-bold text-slate-900 mb-6">What We Do</h2>
           <p className="text-lg text-slate-600 max-w-3xl mb-12">
             We help organisations recruit, deploy and manage people, strengthen HR processes and deliver programmes effectively. Our services combine recruitment expertise, workforce management, HR outsourcing and management consulting.
@@ -154,7 +148,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
       {/* Why SPC */}
       <section className="py-16 bg-slate-100/80 border-y border-slate-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-2"><RowBadge row="16E" /></div>
           <h2 className="text-3xl font-bold text-slate-900 mb-12">Why SPC</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
@@ -274,7 +267,6 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
           )}
           <div className="grid md:grid-cols-2 gap-16">
             <div>
-              <div className="mb-2"><RowBadge row="16F" /></div>
               <h2 className="text-3xl font-bold text-slate-900 mb-6">Let's Discuss Your Requirements</h2>
               <p className="text-slate-600 mb-10">
                 Whether you are looking for recruitment support, workforce management, payroll and compliance services or programme support, we would be happy to understand your needs and explore how SPC can help.

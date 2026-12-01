@@ -1,4 +1,3 @@
-import { RowBadge } from './RowBadge';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { ChevronRight, Mail, MapPin, Phone, Linkedin, Menu, X } from 'lucide-react';
@@ -31,7 +30,6 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
               <div className="cursor-pointer" onClick={() => setPage('home')}>
                 <SPCLogo size="md" />
               </div>
-              <RowBadge row="2" />
             </div>
 
             {/* Desktop Menu */}
