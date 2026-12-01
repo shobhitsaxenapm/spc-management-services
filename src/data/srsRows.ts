@@ -23,7 +23,6 @@ export const srsRows: Record<string, RowInfo> = {
     title: 'Home · Hero Panel Image',
     before: 'Empty Corporate Corridor',
     after: 'Indian corporate setting featuring people, a manager discussing with team etc. (Side or back image is also fine.)',
-    note: 'Stock photo used for now; replace with SPC image if supplied.',
   },
   '6': {
     title: 'Home · Below the main banner',
