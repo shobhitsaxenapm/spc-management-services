@@ -869,7 +869,7 @@ export function TalentHub({ setPage, navigateToContact }: { setPage: (page: Page
                       </button>
                       <button
                         onClick={handleApplyClick}
-                        className="flex-grow px-6 py-3 bg-emerald-600 text-white font-medium rounded-lg hover:bg-emerald-500 transition-colors shadow-lg shadow-emerald-600/20"
+                        className="flex-grow px-6 py-3 bg-[#006b83] text-white font-medium rounded-lg hover:bg-[#00849f] transition-colors shadow-lg shadow-[#006b83]/20"
                       >
                         Apply Now
                       </button>

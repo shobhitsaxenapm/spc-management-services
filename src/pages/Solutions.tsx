@@ -174,7 +174,7 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
           <p className="text-slate-300 text-lg mb-8 max-w-2xl mx-auto">Whether it's a large-scale recruitment drive, an HR outsourcing decision, or staffing a government programme, our team is ready to help.</p>
           <button
             onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Bottom CTA', ctaName: 'Get in Touch' })}
-            className="px-8 py-4 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-medium transition-all shadow-lg shadow-emerald-900/20 inline-flex items-center gap-2"
+            className="px-8 py-4 bg-[#006b83] hover:bg-[#00849f] text-white rounded-lg font-medium transition-all shadow-lg shadow-[#006b83]/20 inline-flex items-center gap-2"
           >
             Get in Touch <ArrowRight className="w-4 h-4" />
           </button>
