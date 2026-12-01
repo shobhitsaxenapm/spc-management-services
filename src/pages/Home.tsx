@@ -10,10 +10,10 @@ import { SolutionModal } from '../components/SolutionModal';
 import { LifecycleStrip } from '../components/LifecycleStrip';
 
 const industrialImages = [
+  { src: '/sectors/corporate-2.jpg', alt: 'Corporate team reviewing workforce analytics presentation' },
   { src: '/sectors/industrial-1.jpg', alt: 'Engineers walking through manufacturing plant floor' },
   { src: '/sectors/industrial-2.jpg', alt: 'Warehouse and logistics team working in aisles' },
   { src: '/sectors/corporate-1.jpg', alt: 'Corporate professionals silhouette in modern office' },
-  { src: '/sectors/corporate-2.jpg', alt: 'Corporate team reviewing workforce analytics presentation' },
 ];
 
 export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
