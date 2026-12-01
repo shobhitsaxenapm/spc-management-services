@@ -89,7 +89,7 @@ export const srsRows: Record<string, RowInfo> = {
     before: "Services built for scale, compliance, and impact.\nSpecialized HR, recruitment, and consulting frameworks for India's most demanding sectors.",
     after: 'Integrated Workforce & Management Solutions\n\nFrom talent acquisition and workforce operations to institutional programme support, SPC helps organisations recruit, deploy and manage people, strengthen processes and deliver results.',
   },
-  '17A': { title: 'Solutions · Top Right Design', before: 'Empty space on the right', after: 'There is a whole lot of space on the right looking empty. We can put some picture of professionals working, or a circular/rectangular visual showing the workforce lifecycle i.e. Recruit – Deploy – Manage – Pay – Comply – Report.', note: 'Implemented as the lifecycle visual.' },
+  '17A': { title: 'Solutions · Top Right Design', before: 'Empty space on the right', after: 'There is a whole lot of space on the right looking empty. We can put some picture of professionals working, or a circular/rectangular visual showing the workforce lifecycle i.e. Recruit – Deploy – Manage – Pay – Comply – Report.' },
   '17B': {
     title: 'Solutions · Services Section (cards 1–4)',
     before: 'Heading Tab – Recruitment & Staffing, HR Outsourcing and Technical Assistance (three large cards)',

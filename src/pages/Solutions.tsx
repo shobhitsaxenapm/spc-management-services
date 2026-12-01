@@ -99,7 +99,7 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
               const Icon = item.icon;
               return (
                 <div key={item.step} className="relative">
-                  <div className="text-5xl font-bold text-slate-100 mb-4">{item.step}</div>
+                  <div className="text-5xl font-bold text-slate-300 mb-4">{item.step}</div>
                   <Icon className="w-6 h-6 text-emerald-600 mb-3" />
                   <h3 className="text-lg font-bold text-slate-900 mb-2">{item.title}</h3>
                   <p className="text-slate-600 text-sm">{item.desc}</p>
