@@ -99,10 +99,10 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
       {/* Footer */}
       <footer className="bg-slate-900 text-slate-300 py-16 border-t border-slate-800">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-12">
+          <div className="flex flex-col lg:flex-row lg:justify-between gap-12 lg:gap-16">
 
             {/* Column 1: About & Social */}
-            <div className="col-span-1 md:col-span-5 pr-0 md:pr-8">
+            <div className="max-w-md">
               <div className="mb-6">
                 <SPCLogo size="sm" dark />
               </div>
@@ -114,50 +114,53 @@ export function Layout({ children, currentPage, setPage, navigateToContact }: La
                   SPC provide Technical Assistance in Management Support areas including HR, Finance and Logistics to UN and INGO supported programmes. SPC also provide Project Management Support to Government implemented programmes.
                 </p>
               </div>
-              <div className="flex gap-4 mt-8">
+              <div className="flex gap-4 mt-7">
                 <a
                   href="https://www.linkedin.com/company/spc-management-services/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="SPC Management Services on LinkedIn"
-                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-emerald-500 hover:text-white transition-colors"
+                  className="w-10 h-10 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:bg-[#006b83] hover:text-white transition-colors"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
               </div>
             </div>
 
-            {/* Column 2: Quick Links */}
-            <div className="col-span-1 md:col-span-3 md:pl-6">
-              <h4 className="text-white font-semibold mb-6">Quick Links</h4>
-              <ul className="space-y-4 text-sm text-slate-400">
-                <li><button onClick={() => setPage('home')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> Home</button></li>
-                <li><button onClick={() => setPage('solutions')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> Solutions</button></li>
-                <li><button onClick={() => setPage('talent')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> Careers</button></li>
-                <li><button onClick={() => setPage('insights')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> Insights</button></li>
-                <li><button onClick={() => setPage('company')} className="hover:text-emerald-400 transition-colors flex items-center gap-2"><ChevronRight className="w-3 h-3" /> About</button></li>
-              </ul>
-            </div>
+            {/* Right columns: Quick Links & Corporate Office */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-10 sm:gap-16 lg:gap-20 shrink-0">
+              {/* Quick Links */}
+              <div>
+                <h4 className="text-white font-semibold mb-5">Quick Links</h4>
+                <ul className="space-y-3.5 text-sm text-slate-400">
+                  <li><button onClick={() => setPage('home')} className="hover:text-[#38d0f2] transition-colors flex items-center gap-2"><ChevronRight className="w-3.5 h-3.5" /> Home</button></li>
+                  <li><button onClick={() => setPage('solutions')} className="hover:text-[#38d0f2] transition-colors flex items-center gap-2"><ChevronRight className="w-3.5 h-3.5" /> Solutions</button></li>
+                  <li><button onClick={() => setPage('talent')} className="hover:text-[#38d0f2] transition-colors flex items-center gap-2"><ChevronRight className="w-3.5 h-3.5" /> Careers</button></li>
+                  <li><button onClick={() => setPage('insights')} className="hover:text-[#38d0f2] transition-colors flex items-center gap-2"><ChevronRight className="w-3.5 h-3.5" /> Insights</button></li>
+                  <li><button onClick={() => setPage('company')} className="hover:text-[#38d0f2] transition-colors flex items-center gap-2"><ChevronRight className="w-3.5 h-3.5" /> About</button></li>
+                </ul>
+              </div>
 
-            {/* Column 3: Corporate Office */}
-            <div className="col-span-1 md:col-span-4">
-              <h4 className="text-white font-semibold mb-6">Corporate Office</h4>
-              <div className="space-y-5 text-sm text-slate-400">
-                <div className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <p className="leading-relaxed">
-                    17, US Complex, 120, Mathura<br />
-                    Road, Opp. Indraprastha Apollo<br />
-                    Hospital, New Delhi-110076
-                  </p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Phone className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <p>011-42878175</p>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mail className="w-4 h-4 text-emerald-500 mt-1 shrink-0" />
-                  <p>contact@spc.co.in</p>
+              {/* Corporate Office */}
+              <div className="max-w-xs">
+                <h4 className="text-white font-semibold mb-5">Corporate Office</h4>
+                <div className="space-y-4 text-sm text-slate-400">
+                  <div className="flex items-start gap-3">
+                    <MapPin className="w-4 h-4 text-[#00b1d9] mt-1 shrink-0" />
+                    <p className="leading-relaxed">
+                      17, US Complex, 120, Mathura Road,<br />
+                      Opp. Indraprastha Apollo Hospital,<br />
+                      New Delhi-110076
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Phone className="w-4 h-4 text-[#00b1d9] shrink-0" />
+                    <a href="tel:01142878175" className="hover:text-white transition-colors">011-42878175</a>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <Mail className="w-4 h-4 text-[#00b1d9] shrink-0" />
+                    <a href="mailto:contact@spc.co.in" className="hover:text-white transition-colors">contact@spc.co.in</a>
+                  </div>
                 </div>
               </div>
             </div>
