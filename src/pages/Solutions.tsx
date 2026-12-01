@@ -24,25 +24,25 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
       className="flex flex-col bg-white"
     >
       {/* Hero */}
-      <section className="pt-16 md:pt-20 pb-12 md:pb-16 bg-slate-50 border-b border-slate-200">
+      <section className="pt-16 md:pt-20 pb-12 md:pb-16 bg-gradient-to-br from-[#073f51] via-[#094a5e] to-slate-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
               <div className="mb-3"><RowBadge row="17" /></div>
-              <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-6">
+              <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
                 Integrated Workforce &amp; Management Solutions
               </h1>
-              <p className="text-xl text-slate-600 leading-relaxed mb-8">
+              <p className="text-xl text-[#d9f5fc] leading-relaxed mb-8">
                 From talent acquisition and workforce operations to institutional programme support, SPC helps organisations recruit, deploy and manage people, strengthen processes and deliver results.
               </p>
               <button
                 onClick={() => navigateToContact({ sourcePage: 'solutions', sourceSection: 'Hero', ctaName: 'Discuss your requirements' })}
-                className="px-6 py-3 bg-slate-900 text-white rounded-lg font-medium hover:bg-slate-800 transition-colors inline-flex items-center gap-2"
+                className="px-6 py-3 bg-[#006b83] hover:bg-[#00849f] border border-[#00b1d9]/35 text-white rounded-lg font-medium transition-colors shadow-lg shadow-black/20 inline-flex items-center gap-2"
               >
                 Discuss your requirements <ArrowRight className="w-4 h-4" />
               </button>
             </div>
-            <div className="relative bg-white rounded-2xl border border-slate-200 shadow-sm p-6 md:p-8">
+            <div className="relative bg-white text-slate-900 rounded-2xl border border-slate-200/80 shadow-xl p-6 md:p-8">
               <RowBadge row="17A" pin="top-right" />
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] mb-6 text-center">The workforce lifecycle</p>
               <LifecycleStrip steps={heroLifecycle} layout="grid3" />
