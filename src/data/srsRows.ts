@@ -34,7 +34,6 @@ export const srsRows: Record<string, RowInfo> = {
     title: 'Home · Client List',
     before: 'Trusted by organizations across sectors – followed by list of clients',
     after: "This section can be dropped down below 'Execution in Action'.\nAlso while clicking 'See More Clients' – sector-wise tab should be there. Will provide a list of clients with sector-wise division separately.",
-    note: "'Execution in Action' was removed (row 11), so the section now sits above 'Insights from the field'. Sector grouping is placeholder until SPC sends the list.",
   },
   '8': {
     title: 'Home · Middle Section',
