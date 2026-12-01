@@ -12,7 +12,6 @@ export const srsRows: Record<string, RowInfo> = {
     title: 'Home · Main Banner and Text',
     before: 'Execution demands the right people. We deliver them.\nRecruitment, HR outsourcing, and management consulting for Government programs, Development Sector organizations, Public Health initiatives, and Corporate enterprises across India.',
     after: 'People. Processes. Performance. (Bold & Highlight – The Hero Line)\nIntegrated workforce solutions covering Recruitment, Staffing, Payroll, and HR outsourcing for Corporate organisations, Social Sector and Government.',
-    note: 'The "qualifier line" pop-up was not implemented: the subtext is shown as normal text.',
   },
   '2': { title: 'Home · Logo', before: 'D&B Logo', after: 'Remove' },
   '3': {
