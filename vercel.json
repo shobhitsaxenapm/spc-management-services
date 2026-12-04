@@ -1,0 +1,13 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/api/v1/public/jobs",
+      "destination": "https://recruitment.spc.co.in/api/v1/public/jobs"
+    },
+    {
+      "source": "/api/v1/public/jobs/:path*",
+      "destination": "https://recruitment.spc.co.in/api/v1/public/jobs/:path*"
+    }
+  ]
+}

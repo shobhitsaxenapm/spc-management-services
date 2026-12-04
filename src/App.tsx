@@ -13,7 +13,7 @@ import { Insights } from './pages/Insights';
 import { Company } from './pages/Company';
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<Page>('home');
+  const [currentPage, setCurrentPage] = useState<Page>(() => window.location.hash === '#careers' ? 'talent' : 'home');
   const [contactSource, setContactSource] = useState<ContactSource | null>(null);
   const pendingScrollRef = useRef(false);
 

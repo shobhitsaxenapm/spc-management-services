@@ -16,7 +16,10 @@ export default defineConfig(({mode}) => {
       },
     },
     server: {
-      proxy: { "/api": { target: "http://127.0.0.1:8080", changeOrigin: false } },
+      proxy: {
+        "/api/v1/public/jobs": { target: process.env.SPC_API_TARGET || "http://127.0.0.1:8081", changeOrigin: true },
+        "/api": { target: "http://127.0.0.1:8080", changeOrigin: false },
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modifyâfile watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
