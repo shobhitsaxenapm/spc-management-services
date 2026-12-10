@@ -62,8 +62,11 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
             <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-6">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">People. Processes. Performance.</span>
             </h1>
-            <p className="text-xl text-slate-100 leading-relaxed mb-10 max-w-2xl font-medium">
-              Integrated workforce solutions covering Recruitment, Staffing, Payroll, and HR outsourcing for Corporate organisations, Social Sector and Government.
+            <p className="text-xl md:text-2xl text-white leading-snug mb-3 max-w-2xl font-semibold">
+              Integrated workforce and programme support solutions for organisations across India.
+            </p>
+            <p className="text-base md:text-lg text-slate-200 leading-relaxed mb-9 max-w-2xl">
+              We help organisations recruit, deploy and manage talent through integrated staffing, payroll, HR outsourcing, technical assistance and programme management services.
             </p>
           </div>
 
@@ -194,30 +197,34 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
                   className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${industrialIdx === idx ? 'opacity-100' : 'opacity-0'}`}
                 />
               ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-900/15" />
-              <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
+              <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
                 <Building2 className="w-8 h-8 text-emerald-400 mb-3" />
-                <h3 className="text-2xl font-bold text-white mb-2.5">Corporate &amp; Industrial</h3>
-                <p className="text-slate-200 text-sm leading-relaxed md:min-h-[5.25rem]">
-                  Recruitment, staffing and HR outsourcing for businesses seeking skilled talent, dependable workforce operations and scalable people solutions.
+                <h3 className="text-2xl font-bold text-white mb-1.5">Corporate &amp; Industrial</h3>
+                <p className="text-emerald-300 text-sm font-semibold leading-snug mb-2 md:min-h-[2.5rem]">
+                  Build and manage a workforce that keeps your business moving.
+                </p>
+                <p className="text-slate-200 text-sm leading-relaxed md:min-h-[6rem]">
+                  Recruitment, staffing and HR solutions for organisations seeking skilled talent, efficient workforce operations and the flexibility to respond to changing business requirements.
                 </p>
               </div>
             </div>
 
             {[
-              { row: '9B', title: 'Government & Public Sector', icon: Landmark, img: '/sectors/government.jpg', alt: 'Indian government building with tricolour flag', desc: 'Recruitment and workforce support for public programmes, institutions and government led initiatives, with structured processes and compliance focused delivery.' },
-              { row: '9C', title: 'Social Impact', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international NGOs and development programmes working across India.' },
+              { row: '9B', title: 'Government & Public Sector', tagline: 'Dependable workforce and operational support for public programmes.', icon: Landmark, img: '/sectors/government.jpg', alt: 'Indian government building with tricolour flag', desc: 'Recruitment, personnel management and programme support for government institutions and public initiatives, with structured processes, geographical reach and a focus on accountability and compliance.' },
+              { row: '9C', title: 'Social Impact', tagline: 'Helping development organisations deliver where it matters most.', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international development organisations and NGOs implementing programmes across diverse sectors and geographies.' },
             ].map((card) => {
               const Icon = card.icon;
               return (
                 <div key={card.title} className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900" onClick={() => setPage('company')}>
                   <RowBadge pin="top-left" row={card.row} />
                   <img src={card.img} alt={card.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-900/15" />
-                  <div className="absolute inset-x-0 bottom-0 p-8 flex flex-col justify-end">
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
+                  <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
                     <Icon className="w-8 h-8 text-emerald-400 mb-3" />
-                    <h3 className="text-2xl font-bold text-white mb-2.5">{card.title}</h3>
-                    <p className="text-slate-200 text-sm leading-relaxed md:min-h-[5.25rem]">{card.desc}</p>
+                    <h3 className="text-2xl font-bold text-white mb-1.5">{card.title}</h3>
+                    <p className="text-emerald-300 text-sm font-semibold leading-snug mb-2 md:min-h-[2.5rem]">{card.tagline}</p>
+                    <p className="text-slate-200 text-sm leading-relaxed md:min-h-[6rem]">{card.desc}</p>
                   </div>
                 </div>
               );
