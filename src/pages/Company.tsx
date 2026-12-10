@@ -33,7 +33,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
-              Two decades of trust, execution, and impact.
+              Two Decades of Experience. One Commitment to Excellence.
             </h1>
             <p className="text-xl text-[#d9f5fc] leading-relaxed">
               SPC Management Services was founded in 2004 on the belief that great strategy fails without the right people to execute it. We bridge that gap across Government, Development Sector, Public Health, and Corporate organisations.
@@ -50,16 +50,19 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
               <h2 className="text-3xl font-bold text-slate-900 mb-8">Our Story</h2>
               <div className="space-y-6 text-slate-600 text-lg leading-relaxed">
                 <p>
-                  We started our journey in 2004 with a modest beginning. Today, after two decades, we have grown from a specialist recruitment firm into a comprehensive workforce solutions partner serving India's most demanding sectors.
+                  We began our journey in 2004 with a modest vision and a commitment to connecting the right talent with the right opportunities. Over the past two decades, we have evolved from a specialist recruitment firm into a comprehensive workforce solutions partner, serving some of India's most demanding sectors.
                 </p>
                 <p>
-                  Over the years, we have worked with corporate organisations, government institutions, UN agencies and international development organisations across India. SPC operates as a Recruitment partner, HR outsourcing provider, Staffing and Workforce management, Management consultant, and Project implementation support organisation supporting large scale programmes.
+                  Over the years, we have partnered with corporate organisations, government institutions, UN agencies and international development organisations across India. Today, SPC offers a wide range of services, including recruitment, HR outsourcing, staffing and workforce management, management consulting, and project implementation support for large-scale programmes.
                 </p>
                 <p>
-                  We believe that successful organisations need more than the right people. We go beyond hiring to offer reliable processes, responsive support and be a partner who understands their business and operational challenges. With our pan-India reach, experienced team and technology enabled approach, we work towards our client’s success and growth.
+                  We believe that building successful organisations requires more than just finding the right people. It takes reliable processes, responsive service and a deep understanding of business needs and operational challenges. Going beyond traditional recruitment, we bring together our pan-India presence, experienced professionals and technology-enabled approach to deliver integrated workforce solutions that create lasting value for our clients.
                 </p>
                 <p>
-                  At SPC, we are guided by a simple commitment: to work with integrity, take ownership of our responsibilities and deliver results that our clients can rely on.
+                  Our work is guided by more than experience and expertise. It is shaped by integrity in everything we do, ownership of every responsibility we undertake, and a commitment to delivering results our clients can trust. These values influence how we work with our clients, engage with our people and deliver on every commitment.
+                </p>
+                <p>
+                  For over two decades, we have remained committed to building partnerships that make organisations stronger and programmes more effective.
                 </p>
               </div>
             </div>
@@ -119,7 +122,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-3xl font-bold text-slate-900 mb-6">What We Do</h2>
           <p className="text-lg text-slate-600 max-w-3xl mb-12">
-            We help organisations recruit, deploy and manage people, strengthen HR processes and deliver programmes effectively. Our services combine recruitment expertise, workforce management, HR outsourcing and management consulting.
+            We help organisations recruit, deploy and manage talent, strengthen HR processes, and implement programmes effectively. Our integrated solutions bring together recruitment expertise, workforce management, HR outsourcing and management consulting to address diverse organisational and operational needs.
           </p>
           <div className="grid md:grid-cols-3 gap-8">
             {[
@@ -267,7 +270,7 @@ export function Company({ setPage, contactSource }: { setPage: (page: Page) => v
           )}
           <div className="grid md:grid-cols-2 gap-16">
             <div>
-              <h2 className="text-3xl font-bold text-slate-900 mb-6">Let's Discuss Your Requirements</h2>
+              <h2 className="text-3xl font-bold text-slate-900 mb-6">Let's Solve Your Workforce &amp; Operational Challenges Together.</h2>
               <p className="text-slate-600 mb-10">
                 Whether you are looking for recruitment support, workforce management, payroll and compliance services or programme support, we would be happy to understand your needs and explore how SPC can help.
               </p>
