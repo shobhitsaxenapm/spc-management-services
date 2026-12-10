@@ -1,3 +1,4 @@
+import { RowBadge } from '../components/RowBadge';
 import { SubmissionForm } from '../components/SubmissionForm';
 import React, { useState } from 'react';
 import { Page, ContactSource } from '../types';
@@ -27,6 +28,7 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
+              <div className="mb-3"><RowBadge row="17" /></div>
               <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6">
                 Integrated Workforce &amp; Management Solutions
               </h1>
@@ -41,6 +43,7 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
               </button>
             </div>
             <div className="relative bg-white text-slate-900 rounded-2xl border border-slate-200/80 shadow-xl p-6 md:p-8">
+              <RowBadge row="17A" pin="top-right" />
               <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] mb-6 text-center">The workforce lifecycle</p>
               <LifecycleStrip steps={heroLifecycle} layout="grid3" />
             </div>
@@ -58,6 +61,7 @@ export function Solutions({ setPage: _setPage, navigateToContact }: { setPage: (
               const c = colorClasses[s.color];
               return (
                 <div key={id} className="relative bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md hover:border-cyan-200 transition-all flex flex-col">
+                  <RowBadge row={index < 4 ? '17B' : '17C'} pin="top-right" />
                   <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-6`}>
                     <Icon className="w-6 h-6" />
                   </div>

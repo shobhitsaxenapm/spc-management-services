@@ -1,3 +1,4 @@
+import { RowBadge } from '../components/RowBadge';
 import React, { useEffect, useState } from 'react';
 import { Page, ContactSource } from '../types';
 import { ArticleReader } from '../components/ArticleReader';
@@ -46,6 +47,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
     >
       {/* 1. Hero */}
       <section className="relative pt-16 md:pt-24 pb-16 md:pb-24 overflow-hidden bg-slate-950">
+        <RowBadge row="5" pin="top-left" />
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center opacity-50" />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-900/90 to-slate-900/45" />
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-slate-950/30" />
@@ -56,6 +58,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               <span className="w-2 h-2 rounded-full bg-[#00b1d9] animate-pulse" />
               Established 2004 &middot; ISO 9001:2015 Certified
             </div>
+            <div className="mb-2"><RowBadge row="1" /></div>
             <h1 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-[1.08] mb-6">
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200">People. Processes. Performance.</span>
             </h1>
@@ -67,6 +70,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
             </p>
           </div>
 
+          <div className="mb-3"><RowBadge row="3" /></div>
           <div className="grid md:grid-cols-3 gap-4">
             {gateways.map((g) => {
               const Icon = g.icon;
@@ -94,6 +98,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       <section className="relative py-6 border-b border-slate-200 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 md:gap-x-8">
+            <RowBadge row="6" />
             <div className="flex items-center gap-2 text-sm font-medium text-slate-700">
               <Calendar className="w-4 h-4 text-emerald-600 shrink-0" /> 20+ Years
             </div>
@@ -117,6 +122,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       <section className="py-16 md:py-24 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-14">
+            <div className="flex justify-center mb-3"><RowBadge row="8" /></div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Workforce solutions that deliver results</h2>
             <p className="text-lg text-slate-600">From finding the right talent to managing people, processes and programmes, SPC helps organisations operate with confidence.</p>
           </div>
@@ -128,6 +134,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               const c = colorClasses[s.color];
               return (
                 <div key={card.id} className="relative bg-white p-8 rounded-2xl shadow-sm border border-slate-200/80 hover:shadow-md hover:border-cyan-200 transition-all group flex flex-col">
+                  <RowBadge row={'8' + 'ABCDEF'[idx]} pin="top-right" />
                   <div className={`w-12 h-12 ${c.bg} ${c.text} rounded-xl flex items-center justify-center mb-6 group-hover:scale-105 transition-transform`}>
                     <Icon className="w-6 h-6" />
                   </div>
@@ -142,9 +149,11 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
           </div>
 
           <div className="mt-14 bg-slate-50 rounded-2xl border border-slate-200/80 px-6 py-10">
+            <div className="flex justify-center mb-3"><RowBadge row="8G" /></div>
             <p className="text-center text-xs font-semibold text-slate-600 uppercase tracking-[0.2em] mb-8">One partner across the workforce lifecycle</p>
             <LifecycleStrip steps={lifecycle} />
-            <p className="text-center text-slate-700 font-medium mt-8">A Customised and Connected Service model adapted to each client's requirements.</p>
+            <div className="flex justify-center mt-8 mb-2"><RowBadge row="8H" /></div>
+            <p className="text-center text-slate-700 font-medium">A Customised and Connected Service model adapted to each client's requirements.</p>
           </div>
         </div>
       </section>
@@ -153,6 +162,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
+            <div className="flex justify-center mb-3"><RowBadge row="9" /></div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Sector Expertise Built on Real World Experience</h2>
             <p className="text-lg text-slate-600">We understand the talent, workforce, operational and compliance requirements of different sectors and tailor our solutions to the needs of each organisation.</p>
           </div>
@@ -167,6 +177,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               }}
               onMouseLeave={() => setIndustrialPaused(false)}
             >
+              <RowBadge pin="top-left" row="9A" />
               <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
                 {industrialImages.map((img, idx) => (
                   <button
@@ -206,6 +217,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
               const Icon = card.icon;
               return (
                 <div key={card.title} className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900" onClick={() => setPage('company')}>
+                  <RowBadge pin="top-left" row={card.row} />
                   <img src={card.img} alt={card.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
                   <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
                   <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
@@ -232,6 +244,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <div>
+              <div className="mb-3"><RowBadge row="10" /></div>
               <h2 className="text-3xl md:text-4xl font-bold mb-6">Experience that delivers. Solutions that scale.</h2>
               <p className="text-[#d9f5fc] text-lg mb-8">For over two decades, SPC has helped organisations recruit, deploy and manage people through dependable workforce solutions and programme support.</p>
               <button onClick={() => navigateToContact({ sourcePage: 'home', sourceSection: 'Credentials', ctaName: 'Discuss Your Requirements' })} className="px-6 py-3 bg-[#006b83] text-white hover:bg-[#00849f] rounded-lg font-medium transition-colors">
@@ -267,6 +280,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       {/* 6. Clients */}
       <section className="py-12 md:py-16 bg-white border-b border-slate-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-center mb-3"><RowBadge row="7" /></div>
           <p className="text-xs font-semibold text-slate-500 uppercase tracking-[0.2em] mb-8 text-center">Trusted by organisations across sectors</p>
 
           {!showAllClients ? (
@@ -320,6 +334,7 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
             <div className="max-w-2xl">
+              <div className="mb-2"><RowBadge row="12" /></div>
               <h2 className="text-3xl font-bold text-slate-900 mb-4">Insights from the field.</h2>
               <p className="text-lg text-slate-600">Research and analysis drawn from our work across Government, Development Sector, and Corporate organisations in India.</p>
             </div>
