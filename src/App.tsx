@@ -4,7 +4,7 @@
  */
 
 import React, { useState, useCallback, useRef, useEffect } from 'react';
-import { Page, ContactSource } from './types';
+import { Page, ContactSource, SectorId, SolutionsSection } from './types';
 import { Layout } from './components/Layout';
 import { Home } from './pages/Home';
 import { Solutions } from './pages/Solutions';
@@ -15,7 +15,9 @@ import { Company } from './pages/Company';
 export default function App() {
   const [currentPage, setCurrentPage] = useState<Page>(() => window.location.hash === '#careers' ? 'talent' : 'home');
   const [contactSource, setContactSource] = useState<ContactSource | null>(null);
-  const pendingScrollRef = useRef(false);
+  const [activeSector, setActiveSector] = useState<SectorId>('government');
+  const [activeSolutionsTab, setActiveSolutionsTab] = useState<SolutionsSection>('services');
+  const pendingScrollRef = useRef<string | null>(null);
 
   const navigateToContact = useCallback((source: ContactSource) => {
     setContactSource(source);
@@ -26,16 +28,34 @@ export default function App() {
       }, 100);
     } else {
       // Navigate first, then scroll after render
-      pendingScrollRef.current = true;
+      pendingScrollRef.current = 'contact-section';
       setCurrentPage('company');
     }
   }, [currentPage]);
 
-  useEffect(() => {
-    if (currentPage === 'company' && pendingScrollRef.current) {
-      pendingScrollRef.current = false;
+  const navigateToSolutions = useCallback((opts?: { section?: SolutionsSection; sector?: SectorId }) => {
+    const targetSection = opts?.section ?? 'services';
+    const elementId = targetSection === 'sectors' ? 'solutions-sectors' : 'solutions-services';
+    if (opts?.sector) {
+      setActiveSector(opts.sector);
+    }
+    setActiveSolutionsTab(targetSection);
+    if (currentPage === 'solutions') {
       setTimeout(() => {
-        document.getElementById('contact-section')?.scrollIntoView({ behavior: 'smooth' });
+        document.getElementById(elementId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    } else {
+      pendingScrollRef.current = elementId;
+      setCurrentPage('solutions');
+    }
+  }, [currentPage]);
+
+  useEffect(() => {
+    const targetId = pendingScrollRef.current;
+    if (targetId) {
+      pendingScrollRef.current = null;
+      setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' });
       }, 300);
     } else {
       window.scrollTo(0, 0);
@@ -45,9 +65,18 @@ export default function App() {
   const renderPage = () => {
     switch (currentPage) {
       case 'home':
-        return <Home setPage={setCurrentPage} navigateToContact={navigateToContact} />;
+        return <Home setPage={setCurrentPage} navigateToContact={navigateToContact} navigateToSolutions={navigateToSolutions} />;
       case 'solutions':
-        return <Solutions setPage={setCurrentPage} navigateToContact={navigateToContact} />;
+        return (
+          <Solutions
+            setPage={setCurrentPage}
+            navigateToContact={navigateToContact}
+            activeSector={activeSector}
+            setActiveSector={setActiveSector}
+            activeTab={activeSolutionsTab}
+            setActiveTab={setActiveSolutionsTab}
+          />
+        );
       case 'talent':
         return <TalentHub setPage={setCurrentPage} navigateToContact={navigateToContact} />;
       case 'insights':
@@ -55,7 +84,7 @@ export default function App() {
       case 'company':
         return <Company setPage={setCurrentPage} contactSource={contactSource} navigateToContact={navigateToContact} />;
       default:
-        return <Home setPage={setCurrentPage} navigateToContact={navigateToContact} />;
+        return <Home setPage={setCurrentPage} navigateToContact={navigateToContact} navigateToSolutions={navigateToSolutions} />;
     }
   };
 

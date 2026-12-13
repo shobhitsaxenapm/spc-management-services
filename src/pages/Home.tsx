@@ -1,6 +1,6 @@
 import { RowBadge } from '../components/RowBadge';
 import React, { useEffect, useState } from 'react';
-import { Page, ContactSource } from '../types';
+import { Page, ContactSource, SectorId, SolutionsSection } from '../types';
 import { ArticleReader } from '../components/ArticleReader';
 import { ArrowRight, Building2, Globe, Landmark, Award, MapPin, Calendar, ShieldCheck, Users, Briefcase } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -9,28 +9,143 @@ import { clientSectors, featuredClients } from '../data/clients';
 import { SolutionModal } from '../components/SolutionModal';
 import { LifecycleStrip } from '../components/LifecycleStrip';
 
-const industrialImages = [
-  { src: '/sectors/corporate-2.jpg', alt: 'Corporate team reviewing workforce analytics presentation' },
-  { src: '/sectors/industrial-1.jpg', alt: 'Engineers walking through manufacturing plant floor' },
-  { src: '/sectors/industrial-2.jpg', alt: 'Warehouse and logistics team working in aisles' },
-  { src: '/sectors/corporate-1.jpg', alt: 'Corporate professionals silhouette in modern office' },
+type SectorGalleryCardData = {
+  srsRow: string;
+  obsRows?: string;
+  sectorId: SectorId;
+  title: string;
+  tagline: string;
+  desc: string;
+  icon: React.ComponentType<{ className?: string }>;
+  images: { src: string; alt: string }[];
+};
+
+const sectorCardsData: SectorGalleryCardData[] = [
+  {
+    srsRow: '9A',
+    sectorId: 'corporate',
+    title: 'Corporate & Industrial',
+    tagline: 'Build and manage a workforce that keeps your business moving.',
+    desc: 'Recruitment, staffing and HR solutions for organisations seeking skilled talent, efficient workforce operations and the flexibility to respond to changing business requirements.',
+    icon: Building2,
+    images: [
+      { src: '/sectors/corporate-2.jpg', alt: 'Corporate team reviewing workforce analytics presentation' },
+      { src: '/sectors/industrial-1.jpg', alt: 'Engineers walking through manufacturing plant floor' },
+      { src: '/sectors/industrial-2.jpg', alt: 'Warehouse and logistics team working in aisles' },
+      { src: '/sectors/corporate-1.jpg', alt: 'Corporate professionals silhouette in modern office' },
+    ],
+  },
+  {
+    srsRow: '9B',
+    obsRows: 'O9',
+    sectorId: 'government',
+    title: 'Government & Public Sector',
+    tagline: 'Dependable workforce and operational support for public programmes.',
+    desc: 'Recruitment, personnel management and programme support for government institutions and public initiatives, with structured processes, geographical reach and a focus on accountability and compliance.',
+    icon: Landmark,
+    images: [
+      { src: '/sectors/government.jpg', alt: 'Indian government building with tricolour flag' },
+      { src: '/sectors/government-2.jpg', alt: 'Indian central government secretariat heritage building in New Delhi' },
+      { src: '/sectors/government-3.jpg', alt: 'Public sector institutional administrators coordinating programme documentation' },
+      { src: '/sectors/government-4.jpg', alt: 'Modern Indian public sector administration headquarters' },
+    ],
+  },
+  {
+    srsRow: '9C',
+    obsRows: 'O9',
+    sectorId: 'development',
+    title: 'Social Impact',
+    tagline: 'Helping development organisations deliver where it matters most.',
+    desc: 'Recruitment, HR, finance and operational support for UN agencies, international development organisations and NGOs implementing programmes across diverse sectors and geographies.',
+    icon: Globe,
+    images: [
+      { src: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work' },
+      { src: '/sectors/social-2.jpg', alt: 'Community health coordinators outside rural wellness centre in India' },
+      { src: '/sectors/social-3.jpg', alt: 'Youth skill-development and education workshop in India' },
+      { src: '/sectors/social-4.jpg', alt: 'Community infrastructure and development field team in India' },
+    ],
+  },
 ];
 
-export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => void; navigateToContact: (source: ContactSource) => void }) {
+const SectorGalleryCard: React.FC<{
+  card: SectorGalleryCardData;
+  onSelect: () => void;
+}> = ({
+  card,
+  onSelect,
+}) => {
+  const [imgIdx, setImgIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const Icon = card.icon;
+
+  useEffect(() => {
+    if (paused || card.images.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setImgIdx((prev) => (prev + 1) % card.images.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [paused, card.images.length]);
+
+  return (
+    <div
+      className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900"
+      onClick={onSelect}
+      onMouseEnter={() => {
+        if (card.images.length > 1) {
+          setImgIdx((prev) => (prev + 1) % card.images.length);
+        }
+        setPaused(true);
+      }}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5">
+        <RowBadge row={card.srsRow} />
+        {card.obsRows && <RowBadge row={card.obsRows} variant="obs" />}
+      </div>
+      <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
+        {card.images.map((img, idx) => (
+          <button
+            key={img.src}
+            type="button"
+            aria-label={`Show ${card.title} image ${idx + 1}`}
+            onClick={() => setImgIdx(idx)}
+            className={`h-1.5 rounded-full transition-all ${imgIdx === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
+          />
+        ))}
+      </div>
+      {card.images.map((img, idx) => (
+        <img
+          key={img.src}
+          src={img.src}
+          alt={img.alt}
+          referrerPolicy="no-referrer"
+          className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${imgIdx === idx ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
+      <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
+        <Icon className="w-8 h-8 text-emerald-400 mb-3" />
+        <h3 className="text-2xl font-bold text-white mb-1.5">{card.title}</h3>
+        <p className="text-emerald-300 text-sm font-semibold leading-snug mb-2 md:min-h-[2.5rem]">{card.tagline}</p>
+        <p className="text-slate-200 text-sm leading-relaxed md:min-h-[6rem]">{card.desc}</p>
+      </div>
+    </div>
+  );
+};
+
+export function Home({
+  setPage,
+  navigateToContact,
+  navigateToSolutions,
+}: {
+  setPage: (page: Page) => void;
+  navigateToContact: (source: ContactSource) => void;
+  navigateToSolutions: (opts?: { section?: SolutionsSection; sector?: SectorId }) => void;
+}) {
   const [selectedSolution, setSelectedSolution] = useState<SolutionId | null>(null);
   const [articleIndex, setArticleIndex] = useState<number | null>(null);
   const [showAllClients, setShowAllClients] = useState(false);
   const [clientTab, setClientTab] = useState(0);
-  const [industrialIdx, setIndustrialIdx] = useState(0);
-  const [industrialPaused, setIndustrialPaused] = useState(false);
-
-  useEffect(() => {
-    if (industrialPaused) return;
-    const timer = window.setInterval(() => {
-      setIndustrialIdx((prev) => (prev + 1) % industrialImages.length);
-    }, 3000);
-    return () => window.clearInterval(timer);
-  }, [industrialPaused]);
 
   const gateways = [
     { who: 'Organisations', label: 'Explore Workforce Solutions', icon: Building2, page: 'solutions' as Page },
@@ -149,7 +264,10 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
           </div>
 
           <div className="mt-14 bg-slate-50 rounded-2xl border border-slate-200/80 px-6 py-10">
-            <div className="flex justify-center mb-3"><RowBadge row="8G" /></div>
+            <div className="flex justify-center items-center gap-2 mb-3">
+              <RowBadge row="8G" />
+              <RowBadge row="O11" variant="obs" />
+            </div>
             <p className="text-center text-xs font-semibold text-slate-600 uppercase tracking-[0.2em] mb-8">One partner across the workforce lifecycle</p>
             <LifecycleStrip steps={lifecycle} />
             <div className="flex justify-center mt-8 mb-2"><RowBadge row="8H" /></div>
@@ -162,77 +280,27 @@ export function Home({ setPage, navigateToContact }: { setPage: (page: Page) => 
       <section className="py-16 md:py-24 bg-slate-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-3xl mx-auto mb-14">
-            <div className="flex justify-center mb-3"><RowBadge row="9" /></div>
+            <div className="flex justify-center items-center gap-2 mb-3">
+              <RowBadge row="9" />
+              <RowBadge row="O8" variant="obs" />
+            </div>
             <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-4">Our Sector Expertise Built on Real World Experience</h2>
             <p className="text-lg text-slate-600">We understand the talent, workforce, operational and compliance requirements of different sectors and tailor our solutions to the needs of each organisation.</p>
           </div>
 
           <div className="grid md:grid-cols-3 gap-6">
-            <div
-              className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900"
-              onClick={() => setPage('company')}
-              onMouseEnter={() => {
-                setIndustrialIdx((prev) => (prev + 1) % industrialImages.length);
-                setIndustrialPaused(true);
-              }}
-              onMouseLeave={() => setIndustrialPaused(false)}
-            >
-              <RowBadge pin="top-left" row="9A" />
-              <div className="absolute top-3.5 right-3.5 z-20 flex items-center gap-1.5" onClick={(e) => e.stopPropagation()}>
-                {industrialImages.map((img, idx) => (
-                  <button
-                    key={img.src}
-                    type="button"
-                    aria-label={`Show industrial image ${idx + 1}`}
-                    onClick={() => setIndustrialIdx(idx)}
-                    className={`h-1.5 rounded-full transition-all ${industrialIdx === idx ? 'w-5 bg-white' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
-                  />
-                ))}
-              </div>
-              {industrialImages.map((img, idx) => (
-                <img
-                  key={img.src}
-                  src={img.src}
-                  alt={img.alt}
-                  className={`absolute inset-0 w-full h-full object-cover transition-all duration-700 group-hover:scale-105 ${industrialIdx === idx ? 'opacity-100' : 'opacity-0'}`}
-                />
-              ))}
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
-              <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
-                <Building2 className="w-8 h-8 text-emerald-400 mb-3" />
-                <h3 className="text-2xl font-bold text-white mb-1.5">Corporate &amp; Industrial</h3>
-                <p className="text-emerald-300 text-sm font-semibold leading-snug mb-2 md:min-h-[2.5rem]">
-                  Build and manage a workforce that keeps your business moving.
-                </p>
-                <p className="text-slate-200 text-sm leading-relaxed md:min-h-[6rem]">
-                  Recruitment, staffing and HR solutions for organisations seeking skilled talent, efficient workforce operations and the flexibility to respond to changing business requirements.
-                </p>
-              </div>
-            </div>
-
-            {[
-              { row: '9B', title: 'Government & Public Sector', tagline: 'Dependable workforce and operational support for public programmes.', icon: Landmark, img: '/sectors/government.jpg', alt: 'Indian government building with tricolour flag', desc: 'Recruitment, personnel management and programme support for government institutions and public initiatives, with structured processes, geographical reach and a focus on accountability and compliance.' },
-              { row: '9C', title: 'Social Impact', tagline: 'Helping development organisations deliver where it matters most.', icon: Globe, img: 'https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?q=80&w=2070&auto=format&fit=crop', alt: 'Community development work', desc: 'Recruitment, HR, finance and operational support for UN agencies, international development organisations and NGOs implementing programmes across diverse sectors and geographies.' },
-            ].map((card) => {
-              const Icon = card.icon;
-              return (
-                <div key={card.title} className="group relative overflow-hidden rounded-2xl aspect-[4/5] cursor-pointer bg-slate-900" onClick={() => setPage('company')}>
-                  <RowBadge pin="top-left" row={card.row} />
-                  <img src={card.img} alt={card.alt} className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" referrerPolicy="no-referrer" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/75 to-slate-900/15" />
-                  <div className="absolute inset-x-0 bottom-0 p-7 flex flex-col justify-end">
-                    <Icon className="w-8 h-8 text-emerald-400 mb-3" />
-                    <h3 className="text-2xl font-bold text-white mb-1.5">{card.title}</h3>
-                    <p className="text-emerald-300 text-sm font-semibold leading-snug mb-2 md:min-h-[2.5rem]">{card.tagline}</p>
-                    <p className="text-slate-200 text-sm leading-relaxed md:min-h-[6rem]">{card.desc}</p>
-                  </div>
-                </div>
-              );
-            })}
+            {sectorCardsData.map((card) => (
+              <SectorGalleryCard
+                key={card.title}
+                card={card}
+                onSelect={() => navigateToSolutions({ section: 'sectors', sector: card.sectorId })}
+              />
+            ))}
           </div>
 
-          <p className="text-center mt-10">
-            <button onClick={() => setPage('company')} className="text-[#006b83] hover:text-[#00849f] font-medium inline-flex items-center gap-2">
+          <p className="text-center mt-10 flex items-center justify-center gap-2">
+            <RowBadge row="O8" variant="obs" />
+            <button onClick={() => navigateToSolutions({ section: 'sectors' })} className="text-[#006b83] hover:text-[#00849f] font-medium inline-flex items-center gap-2">
               Explore our Sector Expertise <ArrowRight className="w-4 h-4" />
             </button>
           </p>

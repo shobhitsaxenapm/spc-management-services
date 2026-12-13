@@ -21,6 +21,8 @@ export type Solution = {
   id: SolutionId;
   icon: any;
   color: 'teal';
+  image: string;
+  imageAlt: string;
   /** Name used on the Solutions page, About page and in the popup */
   title: string;
   /** Card text on the Solutions page */
@@ -37,6 +39,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'recruitment',
     icon: Users,
     color: 'teal',
+    image: '/services/recruitment.jpg',
+    imageAlt: 'Executive recruitment interview in an Indian corporate office',
     title: 'Recruitment & Talent Acquisition',
     solutionsDesc: 'Technology enabled Recruitment for Specialist roles, leadership and high volume hiring for corporate organisations, government programmes and development sector organisations.',
     exploreLabel: 'Explore Recruitment',
@@ -55,6 +59,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'staffing',
     icon: Briefcase,
     color: 'teal',
+    image: '/services/staffing.jpg',
+    imageAlt: 'Workforce deployment team coordinating operations on site',
     title: 'Staffing & Workforce Management',
     solutionsDesc: 'Flexible staffing, Contract workforce deployment, Contract-to-Hire (C2H) positions, Onboarding and Employee lifecycle management to meet changing operational needs.',
     exploreLabel: 'Explore Staffing',
@@ -68,6 +74,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'payroll',
     icon: Wallet,
     color: 'teal',
+    image: '/services/payroll.jpg',
+    imageAlt: 'Payroll processing and statutory compliance team at work',
     title: 'Payroll, Compliance & HR Outsourcing',
     solutionsDesc: 'Reliable Payroll administration, Statutory compliance and Outsourced HR operations to help organisations manage their workforce optimally and efficiently.',
     exploreLabel: 'Explore Payroll & HR Outsourcing',
@@ -83,6 +91,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'hr-consulting',
     icon: Handshake,
     color: 'teal',
+    image: '/services/consulting.jpg',
+    imageAlt: 'HR and management consulting strategy workshop',
     title: 'HR & Management Consulting',
     solutionsDesc: 'Compensation benchmarking, HR policies, Organisational Development and Management advisory to strengthen people practices and organisational performance.',
     exploreLabel: 'Explore Consulting',
@@ -97,6 +107,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'technical',
     icon: Globe,
     color: 'teal',
+    image: '/services/technical.jpg',
+    imageAlt: 'Programme support team reviewing regional district operations',
     title: 'Technical Assistance & Programme Management Support',
     solutionsDesc: 'HR, finance, logistics and operational support for government programmes, UN and International agencies and Development sector organisations.',
     exploreLabel: 'Explore Programme Management Support',
@@ -109,6 +121,8 @@ export const solutions: Record<SolutionId, Solution> = {
     id: 'project-csr',
     icon: HeartHandshake,
     color: 'teal',
+    image: '/services/project-csr.jpg',
+    imageAlt: 'CSR advisory and community programme support initiative',
     title: 'Project Management & CSR Advisory',
     solutionsDesc: 'CSR strategy, programme design and implementation support to help organisations plan and deliver social impact initiatives.',
     exploreLabel: 'Explore Project Management and Advisory',
